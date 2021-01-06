@@ -1,4 +1,5 @@
 # AKStream的组成(根据代码结构)
+-------
 - AKStreamWeb
 - AKStreamKeeper
 - LibCommon
@@ -47,3 +48,6 @@
 - Newtonsoft.Json,AKStream所有Json序列化与反序列化工作由此库完成
 - ini-parser-netstandard,用于解析ini文件，主要用于读取和修改ZLMediaKit的config文件
 - Swagger,用于提供WebApi接口的Web可视化调试
+# AKStream的运作原理
+-------
+
