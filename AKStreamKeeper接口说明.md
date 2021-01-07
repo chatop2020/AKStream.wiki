@@ -1,5 +1,5 @@
 #AKStreamKeeper类接口
- - 1. GuessAnRtpPort 猜一个可用的Rtp端口
+ - A. GuessAnRtpPort 猜一个可用的Rtp端口
  - 接口地址-http://ip:port​/AKStreamKeeper​/GuessAnRtpPort
  - 请求方法-HttpGet
  - 是否需要鉴权认证-是
@@ -17,11 +17,11 @@
 |---------------|--------|------|----------|
 |  ushort | 否    | 猜到的可用端口号（返回为0时失败） |
 
-- 2. DeleteFile 删除一个指定文件
-- 接口地址-http://ip:port​/AKStreamKeeper​/DeleteFile
-- 请求方法-HttpGet
-- 是否需要鉴权认证-是
-- 请求参数
+> - 2. DeleteFile 删除一个指定文件
+> - 接口地址-http://ip:port​/AKStreamKeeper​/DeleteFile
+> - 请求方法-HttpGet
+> - 是否需要鉴权认证-是
+> - 请求参数
 
  | 名称            | 类型     | 是否可空 | 说明       |
 |---------------|--------|------|----------|
