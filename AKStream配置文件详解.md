@@ -139,3 +139,4 @@
     </log4net>
 </configuration>
 ```
+- 如果logconfig.xml配置文件不存在，则系统运行不会输出日志，AKStreamWeb,AKStreamKeeper的Config文件夹下都应该有logconfig.xml文件存在
