@@ -1,0 +1,141 @@
+# AKStream的配置文件
+- AKStream的配置文件总的有两类，一类是基于Json格式的配置文件，另一类是基于xml格式的配置文件
+- xml格式的配置文件是log4net日志组件用的，也仅有log4net用
+- json格式的配置文件为AKStream的标准配置文件
+- AKStream的两大组件AKStreamWeb、AKStreamKeeper都有自己的配置文件，根据内容不同也分面了多个配置文件
+- AKStream配置文件会在首次启动时自动生成配置文件模板，需要根据自己的实际情况对配置文件进行修改
+- AKStream配置文件存放在AKStream程序的同级目录下的Config文件夹中
+
+--------
+## AKStreamWeb的配置文件
+### AKStreamWeb.json
+```
+{
+  "MediaServerFirstToRestart": true,
+  "DbType": "MySql",
+  "OrmConnStr": "Data Source=192.168.2.26;Port=3307;User ID=root;Password=cdtnb...; Initial Catalog=AKStream;Charset=utf8; SslMode=none;Min pool size=1;",
+  "WebApiPort": 5800,
+  "AccessKey": "047I4WS1-U51UBO6W-1J4BT21P-MF17IT99-92J8WIHU-944Q4KIW",
+  "HttpClientTimeoutSec": 5
+}
+```
+- "MediaServerFirstToRestart" 此字段表示AKStreamKeeper第一次向AKStreamWeb注册自己时是否要重启一次流媒体服务器(ZLMediaKit)，true为需要重启，false为不需要重启，一般建议为true
+- "DbType" 数据库的类型，详见数据库说明章节
+- "OrmConnStr" 数据库连接字符串，详见数据库说明章节
+- "WebApiPort" AKStreamWeb的WebApi监听端口，默认5800
+- "AccessKey" 此字段为访问AKStreamWeb的WebApi时的鉴权密钥，当AKStream程序非Debug模式编译时，访问WebApi接口需要在http请求头上携带AccessKey及其值，系统校验AccessKey,通过则执行相关流程，通不过则报错给http客户端
+- "HttpClientTimeoutSec" 调用http webapi时的超时时间（秒）
+
+### SipServerConfig.json
+```
+{
+  "SipIpAddress": "192.168.2.92",
+  "SipIpV6Address": "fe80::8:807:2143:28a1%5",
+  "ServerSipDeviceId": "33020000021180000001",
+  "SipPort": 5060,
+  "Realm": "3302000002",
+  "GbVersion": "GB-2016",
+  "Authentication": true,
+  "SipUsername": "admin",
+  "SipPassword": "123#@!qwe",
+  "MsgProtocol": "TCP",
+  "KeepAliveInterval": 30,
+  "KeepAliveLostNumber": 3,
+  "IpV6Enable": true,
+  "NoAuthenticationRequireds": [
+    {
+      "IpV4Address": "192.168.2.92",
+      "IpV6Address": "fe80::8:807:2143:28a1%5",
+      "DeviceId": "33020000021180000001"
+    }
+  ]
+}
+```
+- 此配置文件配置的是GB28181 Sip网关相关的配置信息
+- "SipIpAddress" Sip网关所在服务器的ip地址，这个ip地址会携带在Sip信令中发送给Sip设备，Sip设备回复相关数据时会将数据包发向这个ip地址，Sip网关在端口监听时并不绑定此ip地址，而会绑定0.0.0.0
+- "SipIpV6Address" ipv6地址，作用与"SipIpAddress"一样，这是试验性的兼容IPv6
+- "ServerSipDeviceId" 服务器的Sip ID 20位，规则请参考GB28181规范
+- "SipPort" Sip网关的服务端口，默认5060
+- "Realm" Sip网关服务的域，默认为"ServerSipDeviceId"的前10位
+- "GbVersion" GB28181协议版本，目前只支持GB28181-2016(最新协议)，必须填写为"GB-2016"
+- "Authentication" 是否启用GB28181设备注册鉴权，如果true，则Sip设备注册时需要通过服务器的鉴权认证
+- "SipUsername" 鉴权认证需要的服务器用户名
+- "SipPassword" 鉴权认证需要的服务器密码,要填写到摄像头的配置页面中
+- ”MsgProtocol“ 信令网关的服务端口类型，TCP,UDP,当为TCP时，UDP也同时开放，当UDP时TCP不会开放，建议设置成TCP
+- "KeepAliveInterval" 与Sip设备的心跳周期（秒），不建议大于30秒
+- "KeepAliveLostNumber" 失去多少次心跳认为Sip设备不在线，Sip设备不在线的情况下该设备将被注销，移出管理列表
+- "IpV6Enable" 是否启用Ipv6,如果启用，则监听Sip服务端口时除绑定0.0.0.0以外，还会绑定ipv6的本地地址，如果Sip设备支持Ipv6则可以通过ipv6地址来访问sip网关（实验性质）
+- "NoAuthenticationRequireds" 鉴权认证例外列表，在列表中的设备即使"Authentication"为true,也不需要鉴权认证，这是为了防止某些设备没有鉴权功能或者鉴权算法不一致而无法实现对接
+
+## AKStreamWeb的配置文件
+### AKStreamKeeper.json
+```
+{
+  "IpV4Address": "192.168.2.94",
+  "IpV6Address": "fe80::8:807:2143:28a1%5",
+  "WebApiPort": 6880,
+  "MediaServerPath": "/Users/chatop/Projects/Clion/ZLMediaKit/release/mac/Debug/MediaServer",
+  "AkStreamWebRegisterUrl": "http://127.0.0.1:5800/MediaServer/WebHook/MediaServerKeepAlive",
+  "CustomRecordPathList": [
+    "/Users/chatop/Downloads/record1",
+    "/Users/chatop/Downloads/record2"
+  ],
+  "UseSsl": false,
+  "MinRtpPort": 10001,
+  "MaxRtpPort": 20000,
+  "FFmpegPath": "/usr/local/bin/ffmpeg",
+  "AccessKey": "O7O4S089-PGDW6HTM-T4CV6K74-V6RIP1I6-9300G54F-Z03TI40Q",
+  "RtpPortCdTime": 3600,
+  "HttpClientTimeoutSec": 5
+}
+
+```
+
+- "IpV4Address" ipv4地址
+- "IpV6Address" ipv6地址
+- "WebApiPort" WebApi服务端口，默认6880
+- "MediaServerPath" ZLMediaServer的MediaServer可执行文件的绝对路径
+- "AkStreamWebRegisterUrl" AKStreamWeb的AKStreamKeeper注册和心跳的地址
+- "CustomRecordPathList" 自定义录制文件保存路径，可以多个，实际使用中选择其中一个来使用，选择的逻辑是哪个空闲空间大就选哪个
+- "UseSsl" 配置ZLMediaKit是否启用SSL，如果设置成true,在推拉流所生成的playUrl列表中将会有https,rtsps,rtmps,wss地址
+- "MinRtpPort" rtp端口范围低端
+- "MaxRtpPort" rtp端口范围高端
+- "FFmpegPath" ffmpeg的可执行文件绝对路径
+-  "AccessKey": 访问webpai的鉴权key,与AKStreamWeb.json中的AccessKey同样的作用
+- "RtpPortCdTime" 被使用过的端口被释放后多少时间后才可以再次使用，端口冷却时间
+- "HttpClientTimeoutSec" 调用http webapi时的超时时间（秒）
+
+## Log4net配置文件
+### logconfig.xml
+```
+<?xml version="1.0" encoding="utf-8"?>
+
+<configuration>
+    <!-- This section contains the log4net configuration settings -->
+    <log4net>
+        <appender name="ConsoleAppender" type="log4net.Appender.ConsoleAppender">
+            <layout type="log4net.Layout.PatternLayout" value="%date [%thread] %-5level %logger - %message%newline" />
+        </appender>
+
+
+        <appender name="RollingLogFileAppender" type="log4net.Appender.RollingFileAppender">
+            <file value="log/" />
+            <appendToFile value="true" />
+            <rollingStyle value="Composite" />
+            <staticLogFileName value="false" />
+            <datePattern value="yyyyMMdd'.log'" />
+            <maxSizeRollBackups value="10" />
+            <maximumFileSize value="10MB" />
+            <layout type="log4net.Layout.PatternLayout" value="%date [%thread] %-5level %logger - %message%newline" />
+        </appender>
+
+        <!-- Setup the root category, add the appenders and set the default level -->
+        <root>
+            <level value="ALL" /><!--这里可以改，其他地方最好不要改，可以是ALL DEBUG INFO WARN ERROR --!>
+            <appender-ref ref="ConsoleAppender" />
+            <appender-ref ref="RollingLogFileAppender" />
+        </root>
+
+    </log4net>
+</configuration>
+```
