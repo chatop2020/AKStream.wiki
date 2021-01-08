@@ -9,7 +9,7 @@
 --------
 ## AKStreamWeb的配置文件
 ### AKStreamWeb.json
-```
+```json
 {
   "MediaServerFirstToRestart": true,
   "DbType": "MySql",
@@ -18,7 +18,7 @@
   "AccessKey": "047I4WS1-U51UBO6W-1J4BT21P-MF17IT99-92J8WIHU-944Q4KIW",
   "HttpClientTimeoutSec": 5
 }
-```
+```json
 - "MediaServerFirstToRestart" 此字段表示AKStreamKeeper第一次向AKStreamWeb注册自己时是否要重启一次流媒体服务器(ZLMediaKit)，true为需要重启，false为不需要重启，一般建议为true
 - "DbType" 数据库的类型，详见数据库说明章节
 - "OrmConnStr" 数据库连接字符串，详见数据库说明章节
@@ -27,7 +27,7 @@
 - "HttpClientTimeoutSec" 调用http webapi时的超时时间（秒）
 
 ### SipServerConfig.json
-```
+```json
 {
   "SipIpAddress": "192.168.2.92",
   "SipIpV6Address": "fe80::8:807:2143:28a1%5",
@@ -69,7 +69,7 @@
 
 ## AKStreamWeb的配置文件
 ### AKStreamKeeper.json
-```
+```json
 {
   "IpV4Address": "192.168.2.94",
   "IpV6Address": "fe80::8:807:2143:28a1%5",
@@ -107,7 +107,7 @@
 
 ## Log4net配置文件
 ### logconfig.xml
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 
 <configuration>
