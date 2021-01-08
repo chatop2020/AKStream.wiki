@@ -131,7 +131,7 @@
 
         <!-- Setup the root category, add the appenders and set the default level -->
         <root>
-            <level value="ALL" /><!--这里可以改，其他地方最好不要改，可以是ALL DEBUG INFO WARN ERROR -->
+            <level value="ALL" /><!-- 这里可以改，其他地方最好不要改，可以是ALL DEBUG INFO WARN ERROR -->
             <appender-ref ref="ConsoleAppender" />
             <appender-ref ref="RollingLogFileAppender" />
         </root>
@@ -140,3 +140,4 @@
 </configuration>
 ```
 - 如果logconfig.xml配置文件不存在，则系统运行不会输出日志，AKStreamWeb,AKStreamKeeper的Config文件夹下都应该有logconfig.xml文件存在
+- **首次运行程序，没有任何输出就退出了，肯定就是缺少这个logconfig.xml配置文件 ，请将上面的内容复制到Config目录下，再运行程序就会有内容输出**
