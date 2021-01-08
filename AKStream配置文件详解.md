@@ -140,4 +140,4 @@
 </configuration>
 ```
 - 如果logconfig.xml配置文件不存在，则系统运行不会输出日志，AKStreamWeb,AKStreamKeeper的Config文件夹下都应该有logconfig.xml文件存在
-- **首次运行程序，没有任何输出就退出了，肯定就是缺少这个logconfig.xml配置文件 ，请将上面的内容复制到Config目录下，再运行程序就会有内容输出**
+- **首次运行程序，没有任何输出就退出了，肯定就是缺少这个logconfig.xml配置文件 ，请将上面配置文件创建logconfig,xml文件复制到Config目录下，再运行程序就会有内容输出**
