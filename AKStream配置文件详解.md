@@ -9,6 +9,7 @@
 --------
 ## AKStreamWeb的配置文件
 ### AKStreamWeb.json
+
 ```json
 {
   "MediaServerFirstToRestart": true,
@@ -18,7 +19,8 @@
   "AccessKey": "047I4WS1-U51UBO6W-1J4BT21P-MF17IT99-92J8WIHU-944Q4KIW",
   "HttpClientTimeoutSec": 5
 }
-```json
+```
+
 - "MediaServerFirstToRestart" 此字段表示AKStreamKeeper第一次向AKStreamWeb注册自己时是否要重启一次流媒体服务器(ZLMediaKit)，true为需要重启，false为不需要重启，一般建议为true
 - "DbType" 数据库的类型，详见数据库说明章节
 - "OrmConnStr" 数据库连接字符串，详见数据库说明章节
@@ -27,6 +29,7 @@
 - "HttpClientTimeoutSec" 调用http webapi时的超时时间（秒）
 
 ### SipServerConfig.json
+
 ```json
 {
   "SipIpAddress": "192.168.2.92",
@@ -51,6 +54,7 @@
   ]
 }
 ```
+
 - 此配置文件配置的是GB28181 Sip网关相关的配置信息
 - "SipIpAddress" Sip网关所在服务器的ip地址，这个ip地址会携带在Sip信令中发送给Sip设备，Sip设备回复相关数据时会将数据包发向这个ip地址，Sip网关在端口监听时并不绑定此ip地址，而会绑定0.0.0.0
 - "SipIpV6Address" ipv6地址，作用与"SipIpAddress"一样，这是试验性的兼容IPv6
@@ -69,6 +73,7 @@
 
 ## AKStreamWeb的配置文件
 ### AKStreamKeeper.json
+
 ```json
 {
   "IpV4Address": "192.168.2.94",
@@ -107,6 +112,7 @@
 
 ## Log4net配置文件
 ### logconfig.xml
+
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 
@@ -139,5 +145,6 @@
     </log4net>
 </configuration>
 ```
+
 - 如果logconfig.xml配置文件不存在，则系统运行不会输出日志，AKStreamWeb,AKStreamKeeper的Config文件夹下都应该有logconfig.xml文件存在
 - **首次运行程序，没有任何输出就退出了，肯定就是缺少这个logconfig.xml配置文件 ，请将上面配置文件创建logconfig,xml文件复制到Config目录下，再运行程序就会有内容输出**
