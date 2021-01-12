@@ -19,5 +19,5 @@ AccessKey=047I4WS1-U51UBO6W-1J4BT21P-MF17IT99-92J8WIHU-944Q4KIW
 - 1. DateTime的格式化标准为 yyyy-MM-dd HH:mm:ss
 - 2. 涉及到枚举类型，可以传枚举的String值也可以传int值
 
-# 详细接口说明请见Swagger调试工具（实在太多了，就不写了，Swagger是个好东西，建议大家用这个来调试接口）
+
 
