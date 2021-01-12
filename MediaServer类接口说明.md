@@ -749,3 +749,7 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/AddVideoChannel" -H  "accept:
   "noPlayerBreak": true
 }
 ```
+
+
+
+#待续~~~~
