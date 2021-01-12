@@ -517,7 +517,7 @@ curl -X GET "http://192.168.2.27:5800/MediaServer/GetMediaServerByMediaServerId?
 - 是否鉴权:是
 - 输入参数:
 
-  ```json
+```json
  {
   "pageIndex": 1,//分页页码，从1开始
   "pageSize": 10,//每页数量
@@ -528,7 +528,7 @@ curl -X GET "http://192.168.2.27:5800/MediaServer/GetMediaServerByMediaServerId?
     }
   ]
 }
-  ```
+```
 
 - 调用实例:
 
