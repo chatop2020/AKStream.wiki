@@ -516,6 +516,7 @@ curl -X GET "http://192.168.2.27:5800/MediaServer/GetMediaServerByMediaServerId?
 - 方法:HttpPost
 - 是否鉴权:是
 - 输入参数:
+
   ```json
  {
   "pageIndex": 1,//分页页码，从1开始
@@ -528,13 +529,17 @@ curl -X GET "http://192.168.2.27:5800/MediaServer/GetMediaServerByMediaServerId?
   ]
 }
   ```
+
 - 调用实例:
+
 
 ```
 curl -X POST "http://192.168.2.27:5800/MediaServer/GetWaitForActiveVideoChannelList" -H  "accept: text/plain" -H  "AccessKey: key" -H  "Content-Type: application/json-patch+json" -d "{\"pageIndex\":1,\"pageSize\":10,\"orderBy\":[{\"fieldName\":\"id\",\"orderByDir\":0}]}"
 
 ```
+
 - 返回参数:
+
 
 ```json
 {
