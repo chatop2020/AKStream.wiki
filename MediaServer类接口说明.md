@@ -1,0 +1,255 @@
+# MediaServer类接口说明
+
+------
+
+## GetMediaServerList
+- 作用:获取所有的在线流媒体服务器信息，同时包含ZLMediaKit及AKStreamKeeper的重要信息；AKStreamKeeper启动时，会同时启动ZLMediaKit进程，获取ZLMediaKit的信息加上AKStreamKeeper自己的信息组合成与AKStreamWeb的心跳包，定时发给AKStreamWeb的MediaServerKeepAlive接口，此接口收到数据后，更新内部的MediaServerList列表，本接口数据来源于此内部MediaServerList列表
+- 方法:HttpGet
+- 是否鉴权:是
+- 输入参数:空
+- 调用实例:
+
+```
+curl -X GET "http://192.168.2.27:5800/MediaServer/GetMediaServerList" -H  "accept: text/plain"
+```
+- 返回参数:
+
+```
+[//请注意，这是列表，以下是单个MediaServer的结构
+  {
+    "ipV4Address": "192.168.2.27",//流媒体服务器的ip地址，此ip地址是来原于AKStreamKeeper的配置文件中的IpV4地址    "ipV6Address": "fe80::3c88:8fd:60dc:d9a7%2",//流媒体服务器的ip地址，此ip地址是来原于AKStreamKeeper的配置文件中的IpV6地址 
+    "keeperPort": 6880,//AKStreamKeeper的webapi监听端口 
+    "secret": "035c73f7-bb6b-4889-a715-d9eb2d1925cc",//zlmediakit的webpai鉴权key
+    "mediaServerId": "cjyo4hOBXQWARzm2",//zlmediakit的唯一id
+    "zlmediakitPid": 8491,//zlmediakit的pid
+    "keepAliveTime": "2021-01-12 15:39:20",//心跳时间
+    "recordPathList": [//这是一个列表，包含了多个可用于保存录制文件的路径，此列表来源于AKStreamKeeper配置文件里的CustomRecordPathList字段的值，AKStreamKeeper间隔刷新此字段中的相关存储容量，以确定路径所对应存储的可用空间；在调用AKStreamWeb的录制接口时会根据各路径实际可用容量的大少来选择使用哪个路径来保存录制视频
+      {
+        "key": 513413226496,//可用容量（bytes）
+        "value": "/home/cdtnb/disk"//存储路径
+      },
+      {
+        "key": 211322982400,
+        "value": "/home/cdtnb/innerDisk"
+      }
+    ],
+    "rtpPortMin": 10001,//指定了ZLMediakit接受rtp流的端口最低位
+    "rtpPortMax": 20000,/指定了ZLMediakit接受rtp流的端口最高位
+    //rtpPortMin,rtpPortMax是rtp端口范围，由AKStream来管理，AKStream在接到Sip推流接口调用时，会在这个端口范围内顺序的获取一个端口，并确定它没被使用，然后向ZLMediaKit申请开放此端口的RtpServer，ZLMediaKit收到OpenRtpServer请求后，将开启请求的Rtp端口，并等待rtp流的到来，如果长时间无流，就会关闭此RtpServer
+    "performanceInfo": {//流媒体服务器（AKStreamKeeper所在机服务器）的性能参数
+      "systemType": "Unix",//系统类型
+      "architecture": "64-bit",//架构
+      "osName": "Linux 3.10.0-1160.11.1.el7.x86_64",//操作系统名称
+      "frameworkVersion": "3.1",//.net core版本
+      "cpuCores": 4,//cpu核心数量
+      "memoryInfo": {//内存信息
+        "total": 8201199616,//内存总大小(byte)
+        "used": 1132335104,//已使用大小
+        "free": 7068864512,//可用大小
+        "freePercent": 86.193,//空闲率
+        "updateTime": "2021-01-12 15:39:05"//更新时间
+      },
+      "cpuLoad": 1.5,//cpu占用率 %
+      "netWorkStat": {//网络信息
+        "mac": "00-0C-29-D3-EE-FA",//活动的mac地址
+        "totalSendBytes": 19318415,//总流出（byte）
+        "totalRecvBytes": 1600256656,//总流入(byte)
+        "currentSendBytes": 1917,//上一秒流出
+        "currentRecvBytes": 1303602,//上一秒流入
+        "updateTime": "2021-01-12 15:39:10"//更新时间
+      },
+      "driveInfo": [//磁盘信息
+        {
+          "name": "/dev",//磁盘名称（路径）
+          "isReady": true,//是否就绪
+          "total": 4088492032,//总大小（byte）
+          "used": 0,//已使用
+          "free": 4088492032,//可使用
+          "freePercent": 100,//空闲率 %
+          "updateTime": "2021-01-12 15:37:35"//更新时间
+        },
+        {
+          "name": "/dev/shm",
+          "isReady": true,
+          "total": 4100599808,
+          "used": 0,
+          "free": 4100599808,
+          "freePercent": 100,
+          "updateTime": "2021-01-12 15:37:35"
+        },
+        {
+          "name": "/run",
+          "isReady": true,
+          "total": 4100599808,
+          "used": 9289728,
+          "free": 4091310080,
+          "freePercent": 99.773,
+          "updateTime": "2021-01-12 15:37:35"
+        },
+        {
+          "name": "/sys/fs/cgroup",
+          "isReady": true,
+          "total": 4100599808,
+          "used": 0,
+          "free": 4100599808,
+          "freePercent": 100,
+          "updateTime": "2021-01-12 15:37:35"
+        },
+        {
+          "name": "/",
+          "isReady": true,
+          "total": 53660876800,
+          "used": 2789580800,
+          "free": 50871296000,
+          "freePercent": 94.801,
+          "updateTime": "2021-01-12 15:37:35"
+        },
+        {
+          "name": "/boot",
+          "isReady": true,
+          "total": 1063256064,
+          "used": 202600448,
+          "free": 860655616,
+          "freePercent": 80.945,
+          "updateTime": "2021-01-12 15:37:35"
+        },
+        {
+          "name": "/home",
+          "isReady": true,
+          "total": 211549622272,
+          "used": 226639872,
+          "free": 211322982400,
+          "freePercent": 99.893,
+          "updateTime": "2021-01-12 15:37:35"
+        },
+        {
+          "name": "/home/cdtnb/disk",
+          "isReady": true,
+          "total": 540993314816,
+          "used": 27580088320,
+          "free": 513413226496,
+          "freePercent": 94.902,
+          "updateTime": "2021-01-12 15:37:35"
+        },
+        {
+          "name": "/run/user/0",
+          "isReady": true,
+          "total": 820121600,
+          "used": 0,
+          "free": 820121600,
+          "freePercent": 100,
+          "updateTime": "2021-01-12 15:37:35"
+        }
+      ],
+      "updateTime": "2021-01-12 15:39:10"//性能信息的总更新时间
+    },
+    "isKeeperRunning": true,//AKStreamKeeper是否正在运行
+    "isMediaServerRunning": true,//ZLMediaKit是否正在运行
+    "useSsl": false,//ZLMediaKit是否启用SSL，此参数在AKStreamKeeper的配置文件中配置
+    "httpsPort": 443,//ZLMediaKit的https端口（自动从config.ini文件中获取,下同）
+    "rtmpsPort": 19350,//rtmps端口
+    "rtspsPort": 332,//rtsps端口
+    "httpPort": 80,//http端口
+    "rtmpPort": 1935,//rtmp端口
+    "rtspPort": 554,//rtsp端口
+    "zlmRecordFileSec": 3600,//ZLMediaKit的录制文件分片时间
+    "accessKey": "6V38R43V-9R6Y14G1-1N6T9EZY-QD4WNCYI-S18U4J20-NJZBMM41",//AKStreamKeeper的AccessKey鉴权密钥
+    "serverDateTime": "2021-01-12 15:39:10",//AKStreamKeeper所在服务器的时间
+    "config": {//ZLMedaiKit的配置文件，具体见https://github.com/xia-chu/ZLMediaKit/blob/master/conf/config.ini
+      "data": [
+        {
+          "api.apiDebug": "1",
+          "api.defaultSnap": "./www/logo.png",
+          "api.secret": "035c73f7-bb6b-4889-a715-d9eb2d1925cc",
+          "api.snapRoot": "./www/snap/",
+          "ffmpeg.bin": "/usr/bin/ffmpeg",
+          "ffmpeg.cmd": "%s -re -i %s -vcodec copy -acodec copy -f flv -y  %s",
+          "ffmpeg.log": "./ffmpeg/ffmpeg.log",
+          "ffmpeg.snap": "%s -i %s -y -f mjpeg -t 0.001 %s",
+          "general.addMuteAudio": "1",
+          "general.enableVhost": "0",
+          "general.flowThreshold": 1,
+          "general.fmp4_demand": "0",
+          "general.hls_demand": "0",
+          "general.maxStreamWaitMS": 15000,
+          "general.mediaServerId": "cjyo4hOBXQWARzm2",
+          "general.mergeWriteMs": 0,
+          "general.modifyStamp": "0",
+          "general.publishToHls": "1",
+          "general.publishToMp4": "0",
+          "general.resetWhenRePlay": "1",
+          "general.rtmp_demand": "0",
+          "general.rtsp_demand": "0",
+          "general.streamNoneReaderDelayMS": 20000,
+          "general.ts_demand": "0",
+          "hls.broadcastRecordTs": "0",
+          "hls.fileBufSize": 65536,
+          "hls.filePath": "./www",
+          "hls.segDur": 2,
+          "hls.segNum": 3,
+          "hls.segRetain": 5,
+          "hook.admin_params": "secret=035c73f7-bb6b-4889-a715-d9eb2d1925cc",
+          "hook.enable": "1",
+          "hook.on_flow_report": "http://127.0.0.1:5800/MediaServer/WebHook/OnFlowReport",
+          "hook.on_http_access": "",
+          "hook.on_play": "http://127.0.0.1:5800/MediaServer/WebHook/OnPlay",
+          "hook.on_publish": "http://127.0.0.1:5800/MediaServer/WebHook/OnPublish",
+          "hook.on_record_mp4": "http://127.0.0.1:5800/MediaServer/WebHook/OnRecordMp4",
+          "hook.on_record_ts": "http://127.0.0.1:5800/MediaServer/WebHook/OnRecordTs",
+          "hook.on_rtsp_auth": "",
+          "hook.on_rtsp_realm": "",
+          "hook.on_server_started": "",
+          "hook.on_shell_login": "http://127.0.0.1:5800/MediaServer/WebHook/OnShellLogin",
+          "hook.on_stream_changed": "http://127.0.0.1:5800/MediaServer/WebHook/OnStreamChanged",
+          "hook.on_stream_none_reader": "http://127.0.0.1:5800/MediaServer/WebHook/OnStreamNoneReader",
+          "hook.on_stream_not_found": "",
+          "hook.timeoutSec": 5,
+          "http.charSet": "utf-8",
+          "http.dirMenu": "1",
+          "http.keepAliveSecond": 15,
+          "http.maxReqSize": 4096,
+          "http.notFound": "<html><head><title>404 Not Found</title></head><body bgcolor=\"white\"><center><h1>您访问的资源不存在！</h1></center><hr><center>ZLMediaKit-5.0(build in Jan 12 2021 12:45:58)</center></body></html>",
+          "http.port": 80,
+          "http.rootPath": "./www",
+          "http.sendBufSize": 65536,
+          "http.sslport": 443,
+          "multicast.addrMax": "239.255.255.255",
+          "multicast.addrMin": "239.0.0.0",
+          "multicast.udpTTL": 64,
+          "record.appName": "record",
+          "record.fastStart": "0",
+          "record.fileBufSize": 65536,
+          "record.filePath": "./www",
+          "record.fileRepeat": "0",
+          "record.fileSecond": 3600,
+          "record.sampleMS": 500,
+          "rtmp.handshakeSecond": 15,
+          "rtmp.keepAliveSecond": 15,
+          "rtmp.modifyStamp": "0",
+          "rtmp.port": 1935,
+          "rtmp.sslport": 19350,
+          "rtp.audioMtuSize": 600,
+          "rtp.clearCount": 10,
+          "rtp.cycleMS": 46800000,
+          "rtp.maxRtpCount": 50,
+          "rtp.videoMtuSize": 1400,
+          "rtp_proxy.checkSource": "1",
+          "rtp_proxy.dumpDir": "",
+          "rtp_proxy.port": 10000,
+          "rtp_proxy.timeoutSec": 15,
+          "rtsp.authBasic": "0",
+          "rtsp.directProxy": "1",
+          "rtsp.handshakeSecond": 15,
+          "rtsp.keepAliveSecond": 15,
+          "rtsp.port": 554,
+          "rtsp.sslport": 332,
+          "shell.maxReqSize": 1024,
+          "shell.port": 9000
+        }
+      ],
+      "code": 0
+    },
+    "mediaServerPlayerList": []//播放者列表，现在没有作用
+  }
+]
+```
