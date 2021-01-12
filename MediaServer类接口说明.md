@@ -10,7 +10,8 @@
 - 调用实例:
 
 ```
-curl -X GET "http://192.168.2.27:5800/MediaServer/GetMediaServerList" -H  "accept: text/plain"
+curl -X GET "http://192.168.2.27:5800/MediaServer/GetMediaServerList" -H  "accept: text/plain" -H  "AccessKey: 鉴权密钥"
+
 ```
 - 返回参数:
 
@@ -252,4 +253,259 @@ curl -X GET "http://192.168.2.27:5800/MediaServer/GetMediaServerList" -H  "accep
     "mediaServerPlayerList": []//播放者列表，现在没有作用
   }
 ]
+```
+
+## GetMediaServerByMediaServerId
+
+- 作用:此接口获取数据与GetMediaServerList一样，按MediaServerId来获取MediaServerList列表中的一个MediaServer实例信息
+- 方法:HttpGet
+- 是否鉴权:是
+- 输入参数:
+  ```
+  mediaServerId //此ID是MediaServerId
+  ```
+- 调用实例:
+
+```
+curl -X GET "http://192.168.2.27:5800/MediaServer/GetMediaServerByMediaServerId?mediaServerId=cjyo4hOBXQWARzm2" -H  "accept: text/plain" -H  "AccessKey: 鉴权密钥"
+
+```
+- 返回参数:
+
+```json
+{//返回数据详细解释见GetMediaServerList接口
+  "ipV4Address": "192.168.2.27",
+  "ipV6Address": "fe80::3c88:8fd:60dc:d9a7%2",
+  "keeperPort": 6880,
+  "secret": "035c73f7-bb6b-4889-a715-d9eb2d1925cc",
+  "mediaServerId": "cjyo4hOBXQWARzm2",
+  "zlmediakitPid": 8491,
+  "keepAliveTime": "2021-01-12 16:26:20",
+  "recordPathList": [
+    {
+      "key": 513413242880,
+      "value": "/home/cdtnb/disk"
+    },
+    {
+      "key": 211322765312,
+      "value": "/home/cdtnb/innerDisk"
+    }
+  ],
+  "rtpPortMin": 10001,
+  "rtpPortMax": 20000,
+  "performanceInfo": {
+    "systemType": "Unix",
+    "architecture": "64-bit",
+    "osName": "Linux 3.10.0-1160.11.1.el7.x86_64",
+    "frameworkVersion": "3.1",
+    "cpuCores": 4,
+    "memoryInfo": {
+      "total": 8201199616,
+      "used": 1192587264,
+      "free": 7008612352,
+      "freePercent": 85.458,
+      "updateTime": "2021-01-12 16:26:16"
+    },
+    "cpuLoad": 1.8,
+    "netWorkStat": {
+      "mac": "00-0C-29-D3-EE-FA",
+      "totalSendBytes": 32767210,
+      "totalRecvBytes": 6436952972,
+      "currentSendBytes": 1186,
+      "currentRecvBytes": 1865969,
+      "updateTime": "2021-01-12 16:26:19"
+    },
+    "driveInfo": [
+      {
+        "name": "/dev",
+        "isReady": true,
+        "total": 4088492032,
+        "used": 0,
+        "free": 4088492032,
+        "freePercent": 100,
+        "updateTime": "2021-01-12 16:25:36"
+      },
+      {
+        "name": "/dev/shm",
+        "isReady": true,
+        "total": 4100599808,
+        "used": 0,
+        "free": 4100599808,
+        "freePercent": 100,
+        "updateTime": "2021-01-12 16:25:36"
+      },
+      {
+        "name": "/run",
+        "isReady": true,
+        "total": 4100599808,
+        "used": 17678336,
+        "free": 4082921472,
+        "freePercent": 99.569,
+        "updateTime": "2021-01-12 16:25:36"
+      },
+      {
+        "name": "/sys/fs/cgroup",
+        "isReady": true,
+        "total": 4100599808,
+        "used": 0,
+        "free": 4100599808,
+        "freePercent": 100,
+        "updateTime": "2021-01-12 16:25:36"
+      },
+      {
+        "name": "/",
+        "isReady": true,
+        "total": 53660876800,
+        "used": 2789580800,
+        "free": 50871296000,
+        "freePercent": 94.801,
+        "updateTime": "2021-01-12 16:25:36"
+      },
+      {
+        "name": "/boot",
+        "isReady": true,
+        "total": 1063256064,
+        "used": 202600448,
+        "free": 860655616,
+        "freePercent": 80.945,
+        "updateTime": "2021-01-12 16:25:36"
+      },
+      {
+        "name": "/home",
+        "isReady": true,
+        "total": 211549622272,
+        "used": 227319808,
+        "free": 211322302464,
+        "freePercent": 99.893,
+        "updateTime": "2021-01-12 16:25:36"
+      },
+      {
+        "name": "/home/cdtnb/disk",
+        "isReady": true,
+        "total": 540993314816,
+        "used": 27580071936,
+        "free": 513413242880,
+        "freePercent": 94.902,
+        "updateTime": "2021-01-12 16:25:36"
+      },
+      {
+        "name": "/run/user/0",
+        "isReady": true,
+        "total": 820121600,
+        "used": 0,
+        "free": 820121600,
+        "freePercent": 100,
+        "updateTime": "2021-01-12 16:25:36"
+      }
+    ],
+    "updateTime": "2021-01-12 16:26:19"
+  },
+  "isKeeperRunning": true,
+  "isMediaServerRunning": true,
+  "useSsl": false,
+  "httpsPort": 443,
+  "rtmpsPort": 19350,
+  "rtspsPort": 332,
+  "httpPort": 80,
+  "rtmpPort": 1935,
+  "rtspPort": 554,
+  "zlmRecordFileSec": 3600,
+  "accessKey": "6V38R43V-9R6Y14G1-1N6T9EZY-QD4WNCYI-S18U4J20-NJZBMM41",
+  "serverDateTime": "2021-01-12 16:26:20",
+  "config": {
+    "data": [
+      {
+        "api.apiDebug": "1",
+        "api.defaultSnap": "./www/logo.png",
+        "api.secret": "035c73f7-bb6b-4889-a715-d9eb2d1925cc",
+        "api.snapRoot": "./www/snap/",
+        "ffmpeg.bin": "/usr/bin/ffmpeg",
+        "ffmpeg.cmd": "%s -re -i %s -vcodec copy -acodec copy -f flv -y  %s",
+        "ffmpeg.log": "./ffmpeg/ffmpeg.log",
+        "ffmpeg.snap": "%s -i %s -y -f mjpeg -t 0.001 %s",
+        "general.addMuteAudio": "1",
+        "general.enableVhost": "0",
+        "general.flowThreshold": 1,
+        "general.fmp4_demand": "0",
+        "general.hls_demand": "0",
+        "general.maxStreamWaitMS": 15000,
+        "general.mediaServerId": "cjyo4hOBXQWARzm2",
+        "general.mergeWriteMs": 0,
+        "general.modifyStamp": "0",
+        "general.publishToHls": "1",
+        "general.publishToMp4": "0",
+        "general.resetWhenRePlay": "1",
+        "general.rtmp_demand": "0",
+        "general.rtsp_demand": "0",
+        "general.streamNoneReaderDelayMS": 20000,
+        "general.ts_demand": "0",
+        "hls.broadcastRecordTs": "0",
+        "hls.fileBufSize": 65536,
+        "hls.filePath": "./www",
+        "hls.segDur": 2,
+        "hls.segNum": 3,
+        "hls.segRetain": 5,
+        "hook.admin_params": "secret=035c73f7-bb6b-4889-a715-d9eb2d1925cc",
+        "hook.enable": "1",
+        "hook.on_flow_report": "http://127.0.0.1:5800/MediaServer/WebHook/OnFlowReport",
+        "hook.on_http_access": "",
+        "hook.on_play": "http://127.0.0.1:5800/MediaServer/WebHook/OnPlay",
+        "hook.on_publish": "http://127.0.0.1:5800/MediaServer/WebHook/OnPublish",
+        "hook.on_record_mp4": "http://127.0.0.1:5800/MediaServer/WebHook/OnRecordMp4",
+        "hook.on_record_ts": "http://127.0.0.1:5800/MediaServer/WebHook/OnRecordTs",
+        "hook.on_rtsp_auth": "",
+        "hook.on_rtsp_realm": "",
+        "hook.on_server_started": "",
+        "hook.on_shell_login": "http://127.0.0.1:5800/MediaServer/WebHook/OnShellLogin",
+        "hook.on_stream_changed": "http://127.0.0.1:5800/MediaServer/WebHook/OnStreamChanged",
+        "hook.on_stream_none_reader": "http://127.0.0.1:5800/MediaServer/WebHook/OnStreamNoneReader",
+        "hook.on_stream_not_found": "",
+        "hook.timeoutSec": 5,
+        "http.charSet": "utf-8",
+        "http.dirMenu": "1",
+        "http.keepAliveSecond": 15,
+        "http.maxReqSize": 4096,
+        "http.notFound": "<html><head><title>404 Not Found</title></head><body bgcolor=\"white\"><center><h1>您访问的资源不存在！</h1></center><hr><center>ZLMediaKit-5.0(build in Jan 12 2021 12:45:58)</center></body></html>",
+        "http.port": 80,
+        "http.rootPath": "./www",
+        "http.sendBufSize": 65536,
+        "http.sslport": 443,
+        "multicast.addrMax": "239.255.255.255",
+        "multicast.addrMin": "239.0.0.0",
+        "multicast.udpTTL": 64,
+        "record.appName": "record",
+        "record.fastStart": "0",
+        "record.fileBufSize": 65536,
+        "record.filePath": "./www",
+        "record.fileRepeat": "0",
+        "record.fileSecond": 3600,
+        "record.sampleMS": 500,
+        "rtmp.handshakeSecond": 15,
+        "rtmp.keepAliveSecond": 15,
+        "rtmp.modifyStamp": "0",
+        "rtmp.port": 1935,
+        "rtmp.sslport": 19350,
+        "rtp.audioMtuSize": 600,
+        "rtp.clearCount": 10,
+        "rtp.cycleMS": 46800000,
+        "rtp.maxRtpCount": 50,
+        "rtp.videoMtuSize": 1400,
+        "rtp_proxy.checkSource": "1",
+        "rtp_proxy.dumpDir": "",
+        "rtp_proxy.port": 10000,
+        "rtp_proxy.timeoutSec": 15,
+        "rtsp.authBasic": "0",
+        "rtsp.directProxy": "1",
+        "rtsp.handshakeSecond": 15,
+        "rtsp.keepAliveSecond": 15,
+        "rtsp.port": 554,
+        "rtsp.sslport": 332,
+        "shell.maxReqSize": 1024,
+        "shell.port": 9000
+      }
+    ],
+    "code": 0
+  },
+  "mediaServerPlayerList": []
+}
 ```
