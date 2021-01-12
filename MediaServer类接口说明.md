@@ -2,7 +2,7 @@
 
 ------
 
-## GetMediaServerList
+## GetMediaServerList  获取MediaServer列表
 - 作用:获取所有的在线流媒体服务器信息，同时包含ZLMediaKit及AKStreamKeeper的重要信息；AKStreamKeeper启动时，会同时启动ZLMediaKit进程，获取ZLMediaKit的信息加上AKStreamKeeper自己的信息组合成与AKStreamWeb的心跳包，定时发给AKStreamWeb的MediaServerKeepAlive接口，此接口收到数据后，更新内部的MediaServerList列表，本接口数据来源于此内部MediaServerList列表
 - 方法:HttpGet
 - 是否鉴权:是
@@ -255,7 +255,7 @@ curl -X GET "http://192.168.2.27:5800/MediaServer/GetMediaServerList" -H  "accep
 ]
 ```
 
-## GetMediaServerByMediaServerId
+## GetMediaServerByMediaServerId  根据MediaSeverId获取MediaServer信息
 
 - 作用:此接口获取数据与GetMediaServerList一样，按MediaServerId来获取MediaServerList列表中的一个MediaServer实例信息
 - 方法:HttpGet
@@ -510,7 +510,7 @@ curl -X GET "http://192.168.2.27:5800/MediaServer/GetMediaServerByMediaServerId?
 }
 ```
 
-# GetWaitForActiveVideoChannelList
+# GetWaitForActiveVideoChannelList  获取未激活的音视频流通道列表
 
 - 作用:用于获取还未激活的音视频通道列表，GB28181设备注册上线时，AKStream的Sip网关会通过GB28181国标信令协议向设备发起目录查询，设备在收到目录查询请求后将设备的目录返馈给Sip网关，Sip网关根据目录类型自动找出适合音视频推流的通道，并将其加入到数据库中。而这类自动加入到数据库中的音视频通道属于未激活通道，需要人工干预激活它们，才可以进行后续的各种功能与流程操作。此接口支持分页，分页页码从1开始
 - 方法:HttpPost
@@ -588,10 +588,10 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/GetWaitForActiveVideoChannelL
 }
 ```
 
-/MediaServer/ActiveVideoChannel
 
 
-# ActiveVideoChannel
+
+# ActiveVideoChannel 激活音视频流通道
 
 - 作用:用于激活某个音视频流通道，只有激活的音视频通道才能获得AKStream赋予的各类功能。激活的目的主要是因为确定某个音视频流归属于哪个流媒体服务器，在此同时也可以初始化这个音视频通道的相关信息
 - 方法:HttpPost
