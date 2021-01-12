@@ -589,8 +589,6 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/GetWaitForActiveVideoChannelL
 ```
 
 
-
-
 # ActiveVideoChannel 激活音视频流通道
 
 - 作用:用于激活某个音视频流通道，只有激活的音视频通道才能获得AKStream赋予的各类功能。激活的目的主要是因为确定某个音视频流归属于哪个流媒体服务器，在此同时也可以初始化这个音视频通道的相关信息
@@ -665,5 +663,89 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/ActiveVideoChannel?mainId=237
   "updateTime": "2021-01-12 17:05:37",
   "enabled": true,
   "noPlayerBreak": false
+}
+```
+
+
+/MediaServer/AddVideoChannel
+
+
+
+# AddVideoChannel 添加一个音视频通道
+
+- 作用:添加一个音视频通道，可以是GB28181也可以是其他形式的音视频通道，由于GB28181的音视频通道会在设备注册上线时自动添加，因此此接口主要用于添加非GB28181音视频通道
+- 方法:HttpPost
+- 是否鉴权:是
+- 输入参数:
+- 对象结构
+
+```json
+ {
+  "mediaServerId": "cjyo4hOBXQWARzm2",//指定流媒体服务器id
+  "app": "rtsp",//指定app,随意指定即可
+  "vhost": "__vhostDefault__",//没有域名引入的情况下，保持__vhostDefault__
+  "channelName": "我是rtsp流",//定一个自己认识的名字
+  "departmentId": "330206",//部门代码
+  "departmentName": "北仑",
+  "pDepartmentId": "330200",//上级部门代码
+  "pDepartmentName": "宁波",
+  "deviceNetworkType": "Fixed",
+  "deviceStreamType": "RTSP",//流类型是rtsp
+  "methodByGetStream": "SelfMethod",//使用内置流代理器来拉这个流
+  "videoDeviceType": "IPC",//设备类型是ipc
+  "autoVideo": false,//不要自动拉流，通过StreamLive接口手动发起
+  "autoRecord": false,//不要自动录制，通过RecordStart接口手动发起
+  "recordPlanName": "string",//录制计划没有，留空或写null或写string都是不设置不更新的意思
+  "ipV4Address": "192.168.2.164",//ipc的ip地址
+  "ipV6Address": "string",//ipv6,不知道不设置，写string即可
+  "hasPtz": false,//没有云台
+  "deviceId": "string",//不是gb28181通道，这个不用写，写string即可
+  "channelId": "string",//不是gb28181通道，这个不用写，写string即可
+  "rtpWithTcp": false,//这个很关键，设置成true,对使用内置拉流器拉rtsp流更友好，设置成flase则使用udp拉流
+  "videoSrcUrl": "rtsp://192.168.2.164/LiveMedia/ch1/Media1",//流的源地址，拉流器从这个地址拉取音视频流
+  "defaultRtpPort": false,//对于非gb28181设备，这个字段没有意义 
+  "enabled": true,//是否激活（启用）状态
+  "noPlayerBreak": true//没人看时断流
+}
+```
+
+- 调用实例:
+
+
+```
+curl -X POST "http://192.168.2.27:5800/MediaServer/AddVideoChannel" -H  "accept: text/plain" -H  "AccessKey: key" -H  "Content-Type: application/json-patch+json" -d "{\"mediaServerId\":\"cjyo4hOBXQWARzm2\",\"app\":\"rtsp\",\"vhost\":\"__vhostDefault__\",\"channelName\":\"我是rtsp流\",\"departmentId\":\"330206\",\"departmentName\":\"北仑\",\"pDepartmentId\":\"330200\",\"pDepartmentName\":\"宁波\",\"deviceNetworkType\":\"Fixed\",\"deviceStreamType\":\"RTSP\",\"methodByGetStream\":\"SelfMethod\",\"videoDeviceType\":\"IPC\",\"autoVideo\":false,\"autoRecord\":false,\"recordPlanName\":\"string\",\"ipV4Address\":\"192.168.2.164\",\"ipV6Address\":\"string\",\"hasPtz\":false,\"deviceId\":\"string\",\"channelId\":\"string\",\"rtpWithTcp\":false,\"videoSrcUrl\":\"rtsp://192.168.2.164/LiveMedia/ch1/Media1\",\"defaultRtpPort\":false,\"enabled\":true,\"noPlayerBreak\":true}"
+
+```
+
+- 返回参数:
+
+
+```json
+{
+  "id": 6,
+  "mainId": "373D9AEA",
+  "mediaServerId": "cjyo4hOBXQWARzm2",
+  "vhost": "__vhostDefault__",
+  "app": "rtsp",
+  "channelName": "我是rtsp流",
+  "departmentId": "330206",
+  "departmentName": "北仑",
+  "pDepartmentId": "330200",
+  "pDepartmentName": "宁波",
+  "deviceNetworkType": "Fixed",
+  "deviceStreamType": "Rtsp",
+  "methodByGetStream": "SelfMethod",
+  "videoDeviceType": "IPC",
+  "autoVideo": false,
+  "autoRecord": false,
+  "ipV4Address": "192.168.2.164",
+  "hasPtz": false,
+  "rtpWithTcp": false,
+  "videoSrcUrl": "rtsp://192.168.2.164/LiveMedia/ch1/Media1",
+  "defaultRtpPort": false,
+  "createTime": "2021-01-12 17:20:07",
+  "updateTime": "2021-01-12 17:20:07",
+  "enabled": true,
+  "noPlayerBreak": true
 }
 ```
