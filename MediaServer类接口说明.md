@@ -512,7 +512,7 @@ curl -X GET "http://192.168.2.27:5800/MediaServer/GetMediaServerByMediaServerId?
 
 # GetWaitForActiveVideoChannelList
 
-- 作用:用于获取还未激活的音视频通道列表，GB28181设备注册上线时，AKStream的Sip网通会通过信令向设备发起目录查询，设备在收到目录查询请求后将设备的目录返馈给Sip网关，Sip网关根据目录类型自动找出适合音视频推流的通道，并将其加入到数据库中。而这类自动加入到数据库中的音视频通道属于未激活通道，需要人工干预激活它们，才可以进行后续的各种功能与流程操作。此接口支持分页，分页页码从1开始
+- 作用:用于获取还未激活的音视频通道列表，GB28181设备注册上线时，AKStream的Sip网关会通过GB28181国标信令协议向设备发起目录查询，设备在收到目录查询请求后将设备的目录返馈给Sip网关，Sip网关根据目录类型自动找出适合音视频推流的通道，并将其加入到数据库中。而这类自动加入到数据库中的音视频通道属于未激活通道，需要人工干预激活它们，才可以进行后续的各种功能与流程操作。此接口支持分页，分页页码从1开始
 - 方法:HttpPost
 - 是否鉴权:是
 - 输入参数:
@@ -585,5 +585,85 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/GetWaitForActiveVideoChannelL
     ]
   },
   "total": 1//查到记录的总数，用于分页
+}
+```
+
+/MediaServer/ActiveVideoChannel
+
+
+# ActiveVideoChannel
+
+- 作用:用于激活某个音视频流通道，只有激活的音视频通道才能获得AKStream赋予的各类功能。激活的目的主要是因为确定某个音视频流归属于哪个流媒体服务器，在此同时也可以初始化这个音视频通道的相关信息
+- 方法:HttpPost
+- 是否鉴权:是
+- 输入参数:
+- mainId //数据库中通道的mainId
+- 对象结构
+
+```json
+ {
+  "mediaServerId": "cjyo4hOBXQWARzm2",//指定流媒体服务器id
+  "app": "rtp",//指定rtp
+  "vhost": "__defaultVhost__",//指定__defaultVhost__
+  "channelName": "我是一个激活状态的通道",//写一个自己认识的名字
+  "departmentId": "string",//AKStream中，可空参数时，字符串参数为string,或null,或“”时都表示不更新此字段，因此写string则不会更新此字段
+  "departmentName": "string",//不做更新
+  "pDepartmentId": "string",//不做更新
+  "pDepartmentName": "string",//不做更新
+  "deviceNetworkType": "Fixed",
+  "videoDeviceType": "NVR",//AKStream中枚举类型的字段可以传枚举的String也可以传枚举的值，比如这个字段传NVR或传0的效果是一样的
+  "autoVideo": true,//要求自动推拉流，系统会自动推拉这个流
+  "autoRecord": true,//要求自动录制流视频文件，系统会自动对它进行录制
+  "recordPlanName": "string",//不做更新
+  "ipV4Address": "string",//不做更新
+  "ipV6Address": "string",//不做更新
+  "hasPtz": false,//没有云台，不需要控制
+  "rtpWithTcp": false,//不使用tcp方式推拉流
+  "defaultRtpPort": false,//不使用默认rtp端口，使用端口范围内的某个端口进行推拉流
+  "noPlayerBreak": false//没人观看时不断流
+}
+```
+
+- 调用实例:
+
+
+```
+curl -X POST "http://192.168.2.27:5800/MediaServer/ActiveVideoChannel?mainId=23755585" -H  "accept: text/plain" -H  "AccessKey: key" -H  "Content-Type: application/json-patch+json" -d "{\"mediaServerId\":\"cjyo4hOBXQWARzm2\",\"app\":\"rtp\",\"vhost\":\"__defaultVhost__\",\"channelName\":\"我是一个激活状态的通道\",\"departmentId\":\"string\",\"departmentName\":\"string\",\"pDepartmentId\":\"string\",\"pDepartmentName\":\"string\",\"deviceNetworkType\":\"Fixed\",\"videoDeviceType\":\"NVR\",\"autoVideo\":true,\"autoRecord\":true,\"recordPlanName\":\"string\",\"ipV4Address\":\"string\",\"ipV6Address\":\"string\",\"hasPtz\":false,\"rtpWithTcp\":false,\"defaultRtpPort\":false,\"noPlayerBreak\":false}"
+
+
+```
+
+- 返回参数:
+
+
+```json
+{
+  "id": 3,
+  "mainId": "23755585",
+  "mediaServerId": "cjyo4hOBXQWARzm2",
+  "vhost": "__defaultVhost__",
+  "app": "rtp",
+  "channelName": "我是一个激活状态的通道",
+  "departmentId": "330200",
+  "departmentName": "宁波",
+  "pDepartmentId": "330200",
+  "pDepartmentName": "宁波",
+  "deviceNetworkType": "Fixed",
+  "deviceStreamType": "GB28181",
+  "methodByGetStream": "None",
+  "videoDeviceType": "NVR",
+  "autoVideo": true,
+  "autoRecord": true,
+  "ipV4Address": "192.168.2.75",
+  "ipV6Address": "::ffff:192.168.2.75",
+  "hasPtz": false,
+  "deviceId": "34020000001110000001",
+  "channelId": "34020000001320000010",
+  "rtpWithTcp": false,
+  "defaultRtpPort": false,
+  "createTime": "2021-01-12 15:05:57",
+  "updateTime": "2021-01-12 17:05:37",
+  "enabled": true,
+  "noPlayerBreak": false
 }
 ```
