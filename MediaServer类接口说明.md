@@ -509,3 +509,76 @@ curl -X GET "http://192.168.2.27:5800/MediaServer/GetMediaServerByMediaServerId?
   "mediaServerPlayerList": []
 }
 ```
+
+# GetWaitForActiveVideoChannelList
+
+- 作用:用于获取还未激活的音视频通道列表，GB28181设备注册上线时，AKStream的Sip网通会通过信令向设备发起目录查询，设备在收到目录查询请求后将设备的目录返馈给Sip网关，Sip网关根据目录类型自动找出适合音视频推流的通道，并将其加入到数据库中。而这类自动加入到数据库中的音视频通道属于未激活通道，需要人工干预激活它们，才可以进行后续的各种功能与流程操作。此接口支持分页，分页页码从1开始
+- 方法:HttpPost
+- 是否鉴权:是
+- 输入参数:
+  ```json
+ {
+  "pageIndex": 1,//分页页码，从1开始
+  "pageSize": 10,//每页数量
+  "orderBy": [//排序规则列表，可以多个排序规则
+    {
+      "fieldName": "id",//排序字段，具体字段详见数据库说明章节
+      "orderByDir": 0//排序方法 0=ASC 1=DESC
+    }
+  ]
+}
+  ```
+- 调用实例:
+
+```
+curl -X POST "http://192.168.2.27:5800/MediaServer/GetWaitForActiveVideoChannelList" -H  "accept: text/plain" -H  "AccessKey: key" -H  "Content-Type: application/json-patch+json" -d "{\"pageIndex\":1,\"pageSize\":10,\"orderBy\":[{\"fieldName\":\"id\",\"orderByDir\":0}]}"
+
+```
+- 返回参数:
+
+```json
+{
+  "videoChannelList": [//注意这是一个列表，以下是对象结构
+    {
+      "id": 3,//数据库id(主键)
+      "mainId": "23755585",//此音视频通道的唯一id,这个由内部算法决定，不能修改它
+      "mediaServerId": "unknown_server_9918222123311",//服务器id,未激活的通道此字段将以unknown_server开头，表示未知的MediaServerId,在激活此通道时需要指定一个MediaServerId,以确定此音视频流通道归属于哪个流媒体服务器
+      "vhost": "__defaultVhost__",//vhost值，在没有引入域名时，请保持__defaultVhost__
+      "app": "rtp",//gb28181国标流，必须是rtp
+      "channelName": "Camera 02",//音视频通道的名称，可以自己指定
+      "departmentId": "330200",//部门代码（可空）
+      "departmentName": "宁波",//部门名称（可空）
+      "pDepartmentId": "330200",//上级部门代码（可空）
+      "pDepartmentName": "宁波",//上级部门名称，如果无上级部门，pDepartmentId与pDepartmentName请保持与部门代码，部门名称一致（可空）
+      "deviceNetworkType": "Fixed",//设备的网络类型，Fixed=固定的，Mobile=移动的
+      "deviceStreamType": "GB28181",//设备的流类型 GB28181, Rtsp, Http,Rtmp 可选 
+      "methodByGetStream": "None",//非GB28181设备拉流方法，GB28181下必须是None
+      "videoDeviceType": "NVR",//设备类型,NVR,IPC,DVR,UNKNOW可选 
+      "autoVideo": true,//是否自动推拉流标记
+      "autoRecord": true,//是否自动录制标记
+      "ipV4Address": "192.168.2.75",//设备ipv4地址
+      "ipV6Address": "::ffff:192.168.2.75",设备ipv6地址
+      "hasPtz": false,//设备是否有云台
+      "deviceId": "34020000001110000001",//gb28181设备的设备id
+      "channelId": "34020000001320000010",//gb28181设备的通道id
+      "rtpWithTcp": false,//是否采用tcp方式推rtp流
+      "defaultRtpPort": false,//是否采用默认rtp端口（zlmediakit的10000端口）来接收rtp流，一般为否
+      "createTime": "2021-01-12 15:05:57",//通道的创建时间
+      "updateTime": "2021-01-12 15:23:47",//通道的更新时间
+      "enabled": false,//通道是否被激活（启用）
+      "noPlayerBreak": false//无人观看这个通道时是否断开通道推拉流
+    }
+  ],
+  "request": {//你请求时的结构，用于分页
+    "pageIndex": 1,
+    "pageSize": 10,
+    "orderBy": [
+      {
+        "fieldName": "id",
+        "orderByDir": "ASC"
+      }
+    ]
+  },
+  "total": 1//查到记录的总数，用于分页
+}
+```
