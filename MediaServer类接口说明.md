@@ -14,7 +14,7 @@ curl -X GET "http://192.168.2.27:5800/MediaServer/GetMediaServerList" -H  "accep
 ```
 - 返回参数:
 
-```
+```json
 [//请注意，这是列表，以下是单个MediaServer的结构
   {
     "ipV4Address": "192.168.2.27",//流媒体服务器的ip地址，此ip地址是来原于AKStreamKeeper的配置文件中的IpV4地址    "ipV6Address": "fe80::3c88:8fd:60dc:d9a7%2",//流媒体服务器的ip地址，此ip地址是来原于AKStreamKeeper的配置文件中的IpV6地址 
