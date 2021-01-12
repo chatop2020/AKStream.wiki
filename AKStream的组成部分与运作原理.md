@@ -37,8 +37,8 @@
 - LibLogger是基于log4net的日志记录框架
 ## LibSystemInfo
 - 全平台的操作系统性能参数获取类库
-- 可惜的是Windows平台下网络流量获取功能因.net core3.1的bug无法完美兼容支持，因此原因AKStream暂时无法正常在Windows操作系统上运行
-- 由于上述所说的原因，目前暂时将Windows平台的网络信息获取部分代码跳过，这会影响到Windows平台下的各配置文件自动生成功能，Windows平台请自行按照配置文件一章中介绍的内容完成配置文件编写工作
+- 已经完美支持Windows平台（即使完美支持，也不建议使用Windows平台）
+
 ## LibZLMediaKitMediaServer
 - 管理流媒体服务器的类
 - 集成提供流媒体服务器(ZLMediaKit)所有WebApi调用功能
