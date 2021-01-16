@@ -1034,3 +1034,185 @@ curl -X GET "http://192.168.2.27:5800/MediaServer/MediaServerOpenRtpPort?mediaSe
   "stream": "aaa" //绑定了aaa这个流id
 }
 ```
+
+# GetOnlineStreamInfoList 获取在线流信息
+
+- 作用:此接口获取当前在线的流信息，所有已经推拉到AKStream中的音视频流信息都可以通过此接口进行获取，此接口中包含了流的播放地址，流播放者信息，流本身信息等重要信息，此接口支持分页，但不支持排序，因此排序字段无意义，但需要保留请求结构
+- 方法:HttpGet
+- 是否鉴权:是
+- 输入参数:
+- 对象结构
+
+```json
+{
+  "pageIndex": 1, //页码，从1开始
+  "pageSize": 2,//每页几行数据
+  "orderBy": [//这个无意义 ，但要保留
+    {
+      "fieldName": "mainId",
+      "orderByDir": 0
+    }
+  ],
+  "mediaServerId": "string",//指定获取某个流媒体服务器的在线流信息，传string,null,空或不传都表示不应用此条件
+  "mainId": "string",//指定获取某个音视频流的在线流信息，传string,null,空或不传都表示不应用此条件
+  "videoChannelIp": "string"//指定某个ip地址的音视频流在线信息，，传string,null,空或不传都表示不应用此条件
+}
+```
+
+- 调用实例:
+
+```
+curl -X POST "http://192.168.2.27:5800/MediaServer/GetOnlineStreamInfoList" -H  "accept: text/plain" -H  "Content-Type: application/json-patch+json" -d "{\"pageIndex\":1,\"pageSize\":2,\"orderBy\":[{\"fieldName\":\"mainId\",\"orderByDir\":0}],\"mediaServerId\":\"string\",\"mainId\":\"string\",\"videoChannelIp\":\"string\"}"
+
+```
+
+- 返回参数:
+
+```json
+{
+  "videoChannelMediaInfo": [//返回的是列表
+    {
+      "mediaServerStreamInfo": {//流信息结构
+        "mediaServerId": "cjyo4hOBXQWARzm2",//流媒体服务器id
+        "mediaServerIp": "192.168.2.27",//流媒体服务器ip地址
+        "streamIp": "192.168.2.75",//流的ip地址
+        "params": "",//参数
+        "rptPort": 10012,//rtp流的rtpserver服务端口
+        "streamPort": 62042,//rtp流的流端口
+        "startTime": "2021-01-15 16:40:49",//此流开始时间
+        "vhost": "__defaultVhost__",//vhost
+        "app": "rtp",//app
+        "stream": "24941BE1",//streamid
+        "playUrl": [//这是播放地址列表，如果流媒体服务器开放ssl,则会存在https,wws,rtmps,rtsps地址，这些地址可以被各类播放器播放，应用开发可自行选择以下地址进行流播放
+          "ws://192.168.2.27:80/rtp/24941BE1.flv",
+          "http://192.168.2.27:80/rtp/24941BE1.flv",
+          "rtsp://192.168.2.27:554/rtp/24941BE1",
+          "rtmp://192.168.2.27:1935/rtp/24941BE1",
+          "http://192.168.2.27:80/rtp/24941BE1/hls.m3u8",
+          "http://192.168.2.27:80/rtp/24941BE1.live.ts",
+          "ws://192.168.2.27:80/rtp/24941BE1.live.ts",
+          "http://192.168.2.27:80/rtp/24941BE1.live.mp4",
+          "ws://192.168.2.27:80/rtp/24941BE1.live.mp4"
+        ],
+        "ssrc": 613686241,//gb28181 的sdp中的ssrc值
+        "isRecorded": false,//是否正在录制音视频通
+        "pushSocketType": "UDP",//rtp流的推流端口方式，udp/tcp
+        "playerList": [//此流的播放者列表
+          {
+            "playerId": "140000435052600",//播放者的tcp唯一id
+            "ipAddress": "192.168.2.77",//播放者的ip地址
+            "port": 54716,//播放者的端口
+            "params": "",//参数
+            "startTime": "2021-01-15 16:58:37"//播放时间
+          },
+          {
+            "playerId": "140000566193768",
+            "ipAddress": "10.8.0.2",
+            "port": 58048,
+            "params": "",
+            "startTime": "2021-01-16 23:32:47"
+          }
+        ]
+      },//以下是音视频流通道在数据库中的信息
+      "id": 1,//数据库中的id
+      "mainId": "24941BE1",//mainid
+      "mediaServerId": "cjyo4hOBXQWARzm2",//所属流媒体服务器
+      "vhost": "__defaultVhost__",
+      "app": "rtp",
+      "channelName": "HuaweiIPC Via NVR75",
+      "departmentId": "330200",
+      "departmentName": "宁波",
+      "pDepartmentId": "330200",
+      "pDepartmentName": "宁波",
+      "deviceNetworkType": "Fixed",
+      "deviceStreamType": "GB28181",
+      "methodByGetStream": "None",
+      "videoDeviceType": "NVR",
+      "autoVideo": true,
+      "autoRecord": true,
+      "ipV4Address": "192.168.2.75",
+      "ipV6Address": "::ffff:192.168.2.75",
+      "hasPtz": true,
+      "deviceId": "34020000001110000001",
+      "channelId": "34020000001320000008",
+      "rtpWithTcp": false,
+      "defaultRtpPort": false,
+      "createTime": "2021-01-12 15:05:56",
+      "updateTime": "2021-01-12 15:22:17",
+      "enabled": true,
+      "noPlayerBreak": false
+    },
+    {//以下是下一个音视频流媒体信息
+      "mediaServerStreamInfo": {
+        "mediaServerId": "cjyo4hOBXQWARzm2",
+        "mediaServerIp": "192.168.2.27",
+        "streamIp": "192.168.2.75",
+        "params": "",
+        "rptPort": 10014,
+        "streamPort": 62044,
+        "startTime": "2021-01-15 16:40:49",
+        "vhost": "__defaultVhost__",
+        "app": "rtp",
+        "stream": "20D50656",
+        "playUrl": [
+          "ws://192.168.2.27:80/rtp/20D50656.flv",
+          "http://192.168.2.27:80/rtp/20D50656.flv",
+          "rtsp://192.168.2.27:554/rtp/20D50656",
+          "rtmp://192.168.2.27:1935/rtp/20D50656",
+          "http://192.168.2.27:80/rtp/20D50656/hls.m3u8",
+          "http://192.168.2.27:80/rtp/20D50656.live.ts",
+          "ws://192.168.2.27:80/rtp/20D50656.live.ts",
+          "http://192.168.2.27:80/rtp/20D50656.live.mp4",
+          "ws://192.168.2.27:80/rtp/20D50656.live.mp4"
+        ],
+        "ssrc": 550831702,
+        "isRecorded": false,
+        "pushSocketType": "UDP",
+        "playerList": []
+      },
+      "id": 2,
+      "mainId": "20D50656",
+      "mediaServerId": "cjyo4hOBXQWARzm2",
+      "vhost": "__defaultVhost__",
+      "app": "rtp",
+      "channelName": "Camera 01",
+      "departmentId": "330200",
+      "departmentName": "宁波",
+      "pDepartmentId": "330200",
+      "pDepartmentName": "宁波",
+      "deviceNetworkType": "Fixed",
+      "deviceStreamType": "GB28181",
+      "methodByGetStream": "None",
+      "videoDeviceType": "NVR",
+      "autoVideo": true,
+      "autoRecord": true,
+      "ipV4Address": "192.168.2.75",
+      "ipV6Address": "::ffff:192.168.2.75",
+      "hasPtz": false,
+      "deviceId": "34020000001110000001",
+      "channelId": "34020000001320000009",
+      "rtpWithTcp": false,
+      "defaultRtpPort": false,
+      "createTime": "2021-01-12 15:05:57",
+      "updateTime": "2021-01-12 15:23:16",
+      "enabled": true,
+      "noPlayerBreak": false
+    }
+  ],
+  "request": {//这是本次结果的请求内容
+    "mediaServerId": "string",
+    "mainId": "string",
+    "videoChannelIp": "string",
+    "pageIndex": 1,
+    "pageSize": 2,
+    "orderBy": [
+      {
+        "fieldName": "mainId",
+        "orderByDir": "ASC"
+      }
+    ]
+  },
+  "total": 5//总数是5个，可以根据分页条件进行分页查询
+}
+```
+
