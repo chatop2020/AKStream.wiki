@@ -8,7 +8,17 @@
 | --- | --- |
 | [GetMediaServerList](#getmediaserverlist--%E8%8E%B7%E5%8F%96mediaserver%E5%88%97%E8%A1%A8) |  获取MediaServer列表|
 | [GetMediaServerByMediaServerId](#getmediaserverbymediaserverid--%E6%A0%B9%E6%8D%AEmediaseverid%E8%8E%B7%E5%8F%96mediaserver%E4%BF%A1%E6%81%AF) | 根据MediaSeverId获取MediaServer信息|
-| [GetWaitForActiveVideoChannelList 获取未激活的音视频流通道列表](#getwaitforactivevideochannellist--%E8%8E%B7%E5%8F%96%E6%9C%AA%E6%BF%80%E6%B4%BB%E7%9A%84%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81%E9%80%9A%E9%81%93%E5%88%97%E8%A1%A8) | 获取未激活的音视频流通道列表|
+| [GetWaitForActiveVideoChannelList](#getwaitforactivevideochannellist--%E8%8E%B7%E5%8F%96%E6%9C%AA%E6%BF%80%E6%B4%BB%E7%9A%84%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81%E9%80%9A%E9%81%93%E5%88%97%E8%A1%A8) | 获取未激活的音视频流通道列表|
+| [ActiveVideoChannel](#activevideochannel-%E6%BF%80%E6%B4%BB%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81%E9%80%9A%E9%81%93) | 激活音视频流通道|
+| [AddVideoChannel](#addvideochannel-%E6%B7%BB%E5%8A%A0%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E9%80%9A%E9%81%93) | 添加一个音视频通道|
+| [ModifyVideoChannel](#modifyvideochannel-%E4%BF%AE%E6%94%B9%E9%9F%B3%E8%A7%86%E9%A2%91%E9%80%9A%E9%81%93%E5%8F%82%E6%95%B0) | 修改音视频通道参数|
+| [DeleteVideoChannel](#deletevideochannel-%E5%88%A0%E9%99%A4%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E9%80%9A%E9%81%93) | 删除一个音视频通道|
+| [GetVideoChannelList](#getvideochannellist-%E8%8E%B7%E5%8F%96%E9%9F%B3%E8%A7%86%E9%A2%91%E9%80%9A%E9%81%93%E5%88%97%E8%A1%A8) | 获取音视频通道列表|
+| [MediaServerOpenRtpPort](#mediaserveropenrtpport-%E7%94%B3%E8%AF%B7%E5%BC%80%E6%94%BE%E4%B8%80%E4%B8%AArtpserver) | 申请开放一个RtpServer|
+| [GetOnlineStreamInfoList](#getonlinestreaminfolist-%E8%8E%B7%E5%8F%96%E5%9C%A8%E7%BA%BF%E6%B5%81%E4%BF%A1%E6%81%AF) | 获取在线流信息|
+| [待续](#待续) | 待续|
+
+
 
 ## GetMediaServerList  获取MediaServer列表
 - 作用:获取所有的在线流媒体服务器信息，同时包含ZLMediaKit及AKStreamKeeper的重要信息；AKStreamKeeper启动时，会同时启动ZLMediaKit进程，获取ZLMediaKit的信息加上AKStreamKeeper自己的信息组合成与AKStreamWeb的心跳包，定时发给AKStreamWeb的MediaServerKeepAlive接口，此接口收到数据后，更新内部的MediaServerList列表，本接口数据来源于此内部MediaServerList列表
