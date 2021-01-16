@@ -846,3 +846,191 @@ curl -X GET "http://192.168.2.27:5800/MediaServer/DeleteVideoChannel?mianId=9220
 - 返回参数:
 
 bool:true/false  true表示成功，false表示失败
+
+# GetVideoChannelList 获取音视频通道列表
+
+- 作用:获取数据库中的音视频通道列表，支持分页，支持多列排序，条件字段为全表字段，可自由组合查询，同时对可能用到的模糊条件提供模糊匹配条件，支持下级部门数据查询
+- 方法:HttpPost
+- 是否鉴权:是
+- 输入参数:
+- 对象结构
+
+```json
+{
+  "pageIndex": 0,//分页参数，页码从1开始，不需要分页，则不要传pageIndex,pageSize
+  "pageSize": 0,//每页行数
+  "orderBy": [//排序列，可以多个列
+    {
+      "fieldName": "string",//排序字段
+      "orderByDir": 0//排序方法 0=ASC 1=DESC
+    }
+  ],
+  "id": 0, //条件字段，传则根据这个字段条件查询，不传则不拼接查询此条件
+  "mainId": "string", //如果字符串字段，传空，null,string或不传则都不会拼接此条件，传值则说明根据此字段内容进行条件拼接并查询
+  "app": "string",
+  "vhost": "string",
+  "mediaServerId": "string",
+  "channelName": "string",
+  "departmentId": "string",
+  "departmentName": "string",
+  "pDepartmentId": "string",
+  "pDepartmentName": "string",
+  "deviceNetworkType": 0,
+  "deviceStreamType": 0,
+  "methodByGetStream": 0,
+  "videoDeviceType": 0,
+  "autoVideo": true,
+  "autoRecord": true,
+  "recordPlanName": "string",
+  "ipV4Address": "string",
+  "ipV6Address": "string",
+  "hasPtz": true,
+  "deviceId": "string",
+  "channelId": "string",
+  "rtpWithTcp": true,
+  "videoSrcUrl": "string",
+  "defaultRtpPort": true,
+  "createTime": "2021-01-16T14:45:08.593Z", //注意，要格式化成yyyy-MM-dd HH:mm:ss，才能正常查询
+  "updateTime": "2021-01-16T14:45:08.593Z",//注意，要格式化成yyyy-MM-dd HH:mm:ss，才能正常查询
+  "enabled": true,
+  "noPlayerBreak": true,
+  "channelNameLike": "string",//带Like字样的，拼接查询条件时是模糊匹配条件，如果有Like字样条件存在，则对应的非Like字样字段条件则失效了，以Like字样条件优先
+  "departmentNameLike": "string",
+  "ipV4AddressLike": "string",
+  "ipV6AddressLike": "string",
+  "videoSrcUrlLike": "string",
+  "deviceIdLike": "string",
+  "channelIdLike": "string",
+  "includeSubDeptartment": true //如果通过部门代码进行查询，此字段表示是否包含本部门及本部门下属部门的数据一起查出
+}
+```
+
+- 调用实例:
+
+
+```
+curl -X POST "http://192.168.2.27:5800/MediaServer/GetVideoChannelList" -H  "accept: text/plain" -H  "Content-Type: application/json-patch+json" -d "{\"pageIndex\":1,\"pageSize\":2,\"orderBy\":[{\"fieldName\":\"id\",\"orderByDir\":0}],\"mainId\":\"string\",\"app\":\"string\",\"vhost\":\"string\",\"mediaServerId\":\"string\",\"channelName\":\"string\",\"departmentId\":\"330200\",\"departmentName\":\"string\",\"pDepartmentId\":\"string\",\"pDepartmentName\":\"string\",\"recordPlanName\":\"string\",\"ipV4Address\":\"string\",\"channelNameLike\":\"string\",\"departmentNameLike\":\"string\",\"ipV4AddressLike\":\"string\",\"ipV6AddressLike\":\"string\",\"videoSrcUrlLike\":\"string\",\"deviceIdLike\":\"string\",\"channelIdLike\":\"string\",\"includeSubDeptartment\":true}"
+
+```
+
+- 返回参数:
+
+
+```json
+{
+  "videoChannelList": [//返回的是一个列表，可能有多条数据
+    {
+      "id": 1,
+      "mainId": "24941BE1",
+      "mediaServerId": "cjyo4hOBXQWARzm2",
+      "vhost": "__defaultVhost__",
+      "app": "rtp",
+      "channelName": "HuaweiIPC Via NVR75",
+      "departmentId": "330200",
+      "departmentName": "宁波",
+      "pDepartmentId": "330200",
+      "pDepartmentName": "宁波",
+      "deviceNetworkType": "Fixed",
+      "deviceStreamType": "GB28181",
+      "methodByGetStream": "None",
+      "videoDeviceType": "NVR",
+      "autoVideo": true,
+      "autoRecord": true,
+      "ipV4Address": "192.168.2.75",
+      "ipV6Address": "::ffff:192.168.2.75",
+      "hasPtz": true,
+      "deviceId": "34020000001110000001",
+      "channelId": "34020000001320000008",
+      "rtpWithTcp": false,
+      "defaultRtpPort": false,
+      "createTime": "2021-01-12 15:05:56",
+      "updateTime": "2021-01-12 15:22:17",
+      "enabled": true,
+      "noPlayerBreak": false
+    },
+    {
+      "id": 2,
+      "mainId": "20D50656",
+      "mediaServerId": "cjyo4hOBXQWARzm2",
+      "vhost": "__defaultVhost__",
+      "app": "rtp",
+      "channelName": "Camera 01",
+      "departmentId": "330200",
+      "departmentName": "宁波",
+      "pDepartmentId": "330200",
+      "pDepartmentName": "宁波",
+      "deviceNetworkType": "Fixed",
+      "deviceStreamType": "GB28181",
+      "methodByGetStream": "None",
+      "videoDeviceType": "NVR",
+      "autoVideo": true,
+      "autoRecord": true,
+      "ipV4Address": "192.168.2.75",
+      "ipV6Address": "::ffff:192.168.2.75",
+      "hasPtz": false,
+      "deviceId": "34020000001110000001",
+      "channelId": "34020000001320000009",
+      "rtpWithTcp": false,
+      "defaultRtpPort": false,
+      "createTime": "2021-01-12 15:05:57",
+      "updateTime": "2021-01-12 15:23:16",
+      "enabled": true,
+      "noPlayerBreak": false
+    }
+  ],
+  "request": { //本次查询结束的查询请求参数
+    "mainId": "string",
+    "app": "string",
+    "vhost": "string",
+    "mediaServerId": "string",
+    "channelName": "string",
+    "departmentId": "330200",
+    "departmentName": "",
+    "pDepartmentId": "",
+    "pDepartmentName": "",
+    "recordPlanName": "string",
+    "ipV4Address": "string",
+    "channelNameLike": "string",
+    "departmentNameLike": "",
+    "ipV4AddressLike": "string",
+    "ipV6AddressLike": "string",
+    "videoSrcUrlLike": "string",
+    "deviceIdLike": "string",
+    "channelIdLike": "string",
+    "includeSubDeptartment": true,
+    "pageIndex": 1,
+    "pageSize": 2,
+    "orderBy": [
+      {
+        "fieldName": "id",
+        "orderByDir": "ASC"
+      }
+    ]
+  },
+  "total": 6 //查询得到总共6条记录
+}
+```
+
+# MediaServerOpenRtpPort 申请开放一个RtpServer
+
+- 作用:开放一个Rtp服务器，开放Rtp服务器用于接受GB28181的rtp流，AKStream可以为每个Rtp流开放一个专门的Rtp接收服务器，此Rtp接收服务器的固定端口为此Rtp流唯一服务；一般情况下，在AKStream的体系中，不需要使用到此接口，只有在高级应用时，应用开发者希望能够全权管理rtpServer，StreamId,RtpPort时才会使用到此接口。
+- 方法:HttpGet
+- 是否鉴权:是
+- 输入参数:
+- mediaServerId, 指定向哪个流媒体服务器申请开放Rtp服务器
+- stream,指定此Rtp服务器绑定的streamid
+- 调用实例:
+
+```
+curl -X GET "http://192.168.2.27:5800/MediaServer/MediaServerOpenRtpPort?mediaServerId=cjyo4hOBXQWARzm2&stream=aaa" -H  "accept: text/plain"
+
+```
+
+- 返回参数:
+
+```json
+{
+  "port": 10022, //绑定端口为10022,这个端口同时支持udp和tcp形式的rtp流
+  "stream": "aaa" //绑定了aaa这个流id
+}
+```
