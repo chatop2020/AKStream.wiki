@@ -752,4 +752,79 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/AddVideoChannel" -H  "accept:
 
 
 
-#待续~~~~
+# ModifyVideoChannel 修改音视频通道参数
+
+- 作用:修改一个音视频通道的参数，字符串类型字段设备为空，null,或者string为不更新此字段，其他限制条件与AddVideoChannel接口一样
+- 方法:HttpPost
+- 是否鉴权:是
+- 输入参数:
+- mainId, 指定的是要对哪个音视频通道进行修改，mainId为音视频通道在数据库中的唯一id
+- 对象结构
+
+```json
+ {
+  "app": "rtsp_app", //修改了这个参数为rtsp_app
+  "vhost": "string", //设置为string表示不修改，保持原值
+  "channelName": "string",
+  "departmentId": "string",
+  "departmentName": "string",
+  "pDepartmentId": "string",
+  "pDepartmentName": "string",
+  "deviceNetworkType": 0,
+  "videoDeviceType": 0,
+  "autoVideo": true,
+  "autoRecord": true,
+  "recordPlanName": "string",
+  "ipV4Address": "string",
+  "ipV6Address": "string",
+  "hasPtz": true,
+  "rtpWithTcp": true,
+  "defaultRtpPort": true,
+  "noPlayerBreak": true,
+  "enable": false,
+  "mediaServerId": "string",
+  "deviceStreamType": "Http",//修改了deviceStreamType值
+  "methodByGetStream": 0,
+  "videoSrcUrl": "http://127.0.0.1:8899/live/f.flv", //修改了videoSrcUrl值
+  "deviceId": "string",
+  "channelId": "string"
+}
+```
+
+- 调用实例:
+
+
+```
+curl -X POST "http://192.168.2.27:5800/MediaServer/ModifyVideoChannel?mainId=9220C26B" -H  "accept: text/plain" -H  "Content-Type: application/json-patch+json" -d "{\"app\":\"rtsp_app\",\"vhost\":\"string\",\"channelName\":\"string\",\"departmentId\":\"string\",\"departmentName\":\"string\",\"pDepartmentId\":\"string\",\"pDepartmentName\":\"string\",\"deviceNetworkType\":0,\"videoDeviceType\":0,\"autoVideo\":true,\"autoRecord\":true,\"recordPlanName\":\"string\",\"ipV4Address\":\"string\",\"ipV6Address\":\"string\",\"hasPtz\":true,\"rtpWithTcp\":true,\"defaultRtpPort\":true,\"noPlayerBreak\":true,\"enable\":false,\"mediaServerId\":\"string\",\"deviceStreamType\":\"Http\",\"methodByGetStream\":0,\"videoSrcUrl\":\"http://127.0.0.1:8899/live/f.flv\",\"deviceId\":\"string\",\"channelId\":\"string\"}"
+
+```
+
+- 返回参数:
+
+
+```json
+{
+  "id": 7,
+  "mainId": "9220C26B",
+  "mediaServerId": "cjyo4hOBXQWARzm2",
+  "vhost": "__defaultVhost__",
+  "app": "rtsp_app", //此字段已经修改
+  "channelName": "我会被删除",
+  "deviceNetworkType": "Mobile",
+  "deviceStreamType": "Http",
+  "methodByGetStream": "SelfMethod",
+  "videoDeviceType": "IPC",
+  "autoVideo": true,
+  "autoRecord": true,
+  "ipV4Address": "127.0.0.1",
+  "hasPtz": true,
+  "rtpWithTcp": true,
+  "videoSrcUrl": "http://127.0.0.1:8899/live/f.flv", //此字段已经修改
+  "defaultRtpPort": true,
+  "createTime": "2021-01-16 22:32:59",
+  "updateTime": "2021-01-16 22:34:21",
+  "enabled": false,
+  "noPlayerBreak": true
+}
+```
+
