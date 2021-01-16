@@ -828,3 +828,21 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/ModifyVideoChannel?mainId=922
 }
 ```
 
+# DeleteVideoChannel 删除一个音视频通道
+
+- 作用:删除一个音视频通道的参数，删除成功后此通道的所有数据将从数据库中删除
+- 方法:HttpGet
+- 是否鉴权:是
+- 输入参数:
+- mainId, 指定的是要对哪个音视频通道进行删除，mainId为音视频通道在数据库中的唯一id
+- 调用实例:
+
+
+```
+curl -X GET "http://192.168.2.27:5800/MediaServer/DeleteVideoChannel?mianId=9220C26B" -H  "accept: text/plain"
+
+```
+
+- 返回参数:
+
+bool:true/false  true表示成功，false表示失败
