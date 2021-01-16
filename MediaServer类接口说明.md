@@ -6,8 +6,9 @@
 
 | 接口名称 | 说明 |
 | --- | --- |
-| [链接GetMediaServerList](#getmediaserverlist--%E8%8E%B7%E5%8F%96mediaserver%E5%88%97%E8%A1%A8) |  获取MediaServer列表|
-
+| [GetMediaServerList](#getmediaserverlist--%E8%8E%B7%E5%8F%96mediaserver%E5%88%97%E8%A1%A8) |  获取MediaServer列表|
+| [GetMediaServerByMediaServerId](#getmediaserverbymediaserverid--%E6%A0%B9%E6%8D%AEmediaseverid%E8%8E%B7%E5%8F%96mediaserver%E4%BF%A1%E6%81%AF) | 根据MediaSeverId获取MediaServer信息|
+| [GetWaitForActiveVideoChannelList 获取未激活的音视频流通道列表](#getwaitforactivevideochannellist--%E8%8E%B7%E5%8F%96%E6%9C%AA%E6%BF%80%E6%B4%BB%E7%9A%84%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81%E9%80%9A%E9%81%93%E5%88%97%E8%A1%A8) | 获取未激活的音视频流通道列表|
 
 ## GetMediaServerList  获取MediaServer列表
 - 作用:获取所有的在线流媒体服务器信息，同时包含ZLMediaKit及AKStreamKeeper的重要信息；AKStreamKeeper启动时，会同时启动ZLMediaKit进程，获取ZLMediaKit的信息加上AKStreamKeeper自己的信息组合成与AKStreamWeb的心跳包，定时发给AKStreamWeb的MediaServerKeepAlive接口，此接口收到数据后，更新内部的MediaServerList列表，本接口数据来源于此内部MediaServerList列表
