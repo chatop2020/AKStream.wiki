@@ -20,9 +20,11 @@ AccessKey=047I4WS1-U51UBO6W-1J4BT21P-MF17IT99-92J8WIHU-944Q4KIW
 - 2. 涉及到枚举类型，可以传枚举的String值也可以传int值
 
 # 异常处理
-- AKStream的API调用异常有两种类型
+- AKStream的API调用异常有三种类型
 - 1.AKStream所知异常
 - 2.WebServer异常
+- 3.系统内部错误
+
 ## AKStream所知异常
 - 所有AKStream所知异常都会被包装成一个异常结构，结构如下
 
