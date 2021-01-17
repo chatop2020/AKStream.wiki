@@ -110,6 +110,21 @@ AccessKey=047I4WS1-U51UBO6W-1J4BT21P-MF17IT99-92J8WIHU-944Q4KIW
 
 ## WebServer异常
 - WebServer异常一般是因为传参不符合要求造成的，比如需要传的参数没有传，传参类型不符等，这些异常由.net core的全局异常拦截器进行拦截并向应用报错
+- 如类似以下报错
+
+```json
+{
+  "errors": {
+    "pageSize": [//这里指出了传参的问题
+      "Invalid property identifier character: {. Path 'pageSize', line 5, position 4."
+    ]
+  },
+  "type": "https://tools.ietf.org/html/rfc7231#section-6.5.1",
+  "title": "One or more validation errors occurred.",
+  "status": 400,
+  "traceId": "|4fdb4241-4b91dd00b7b63532."
+}
+```
 
 ## 异常响应
 - 所有正常调用，http 状态码均为200
