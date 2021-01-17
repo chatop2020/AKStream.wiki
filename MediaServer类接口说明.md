@@ -1056,7 +1056,7 @@ curl -X GET "http://192.168.2.27:5800/MediaServer/MediaServerOpenRtpPort?mediaSe
 # GetOnlineStreamInfoList 获取在线流信息
 
 - 作用:此接口获取当前在线的流信息，所有已经推拉到AKStream中的音视频流信息都可以通过此接口进行获取，此接口中包含了流的播放地址，流播放者信息，流本身信息等重要信息，此接口支持分页，但不支持排序，因此排序字段无意义，但需要保留请求结构
-- 方法:HttpGet
+- 方法:HttpPost
 - 是否鉴权:是
 - 输入参数:
 - 对象结构
