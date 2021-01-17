@@ -107,6 +107,14 @@ AccessKey=047I4WS1-U51UBO6W-1J4BT21P-MF17IT99-92J8WIHU-944Q4KIW
 - Code为错误代码，此字段是一个枚举类型，其中0=None表示没有错误（异常），其他值都是有异常情况，具体见后面的附录1
 - Message是对Code的具体描述
 - ExceptMessage,ExceptStackTrace 这两个字段是在发生Exception时保存Exception的message和堆栈信息，以帮助快速排错
+- 如类似以下报错信息
+
+```json
+{
+  "Code": "MediaServer_InstanceIsNull",
+  "Message": "流媒体服务实例为空，请先创建流媒体服务实例"
+}
+```
 
 ## WebServer异常
 - WebServer异常一般是因为传参不符合要求造成的，比如需要传的参数没有传，传参类型不符等，这些异常由.net core的全局异常拦截器进行拦截并向应用报错
