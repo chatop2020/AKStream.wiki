@@ -1703,4 +1703,105 @@ bool:true/false 成功或失败
 
 
 
+# StreamStop 停止一个音视频流
+- 作用:这个接口是AKStream中正统的停止音视频流的方法，应用程序应尽量使用此接口进行推拉流；此接口会自动正确判断该使用什么方式进行断流
+- 方法:HttpGet
+- 是否鉴权:是
+- 输入参数:
+- mediaServerId  流媒体服务器的id
+- mainId   音视频流通道id
+- 调用实例:
+
+```
+curl -X GET "http://192.168.2.27:5800/MediaServer/StreamStop?mediaServerId=cjyo4hOBXQWARzm2&mainId=streamId" -H  "accept: text/plain"
+
+```
+
+- 返回参数:
+bool:true/false 成功或失败
+
+
+
+# CutOrMergeVideoFile  添加裁剪合并任务
+- 作用:此接口用于从一段（一个或多个）音视频录制文件中提取出来（合并或裁剪或合并裁剪）你所需要的那部分视频文件，可以认为这是一种按需切片的功能
+- 方法:HttpPost
+- 是否鉴权:是
+- 输入参数:
+- 对象结构:
+
+```json
+{
+  "startTime": "2021-01-18 14:02:53",//指定你需要切片视频的开始时间
+  "endTime": "2021-01-18 15:02:53",//指定你需要切片视频的结束时间，注意开始与结束确定了一个时间段，该时间段不能超过120分钟，否则系统将拒绝服务
+  "mediaServerId": "cjyo4hOBXQWARzm2", //指定流媒体服务器
+  "app": "rtp", //指定app
+  "vhost": "__defaultVhost__",//指定vhost
+  "mainId": "29552F14", //指定音视频通道的mainId,表示对此音视频通道进行切片
+  "callbackUrl": "http://192.168.2.33:8878/callmeByTaskEnding"//指定在裁剪合并任务结束后调用此链接告知其任务完成，这个地址由第三方应用自行提供
+}
+```
+- 调用实例:
+
+```
+curl -X POST "http://192.168.2.27:5800/MediaServer/CutOrMergeVideoFile" -H  "accept: text/plain" -H  "Content-Type: application/json-patch+json" -d "{\"startTime\":\"2021-01-18 14:20:31\",\"endTime\":\"2021-01-18 14:24:31\",\"mediaServerId\":\"cjyo4hOBXQWARzm2\",\"app\":\"rtp\",\"vhost\":\"__defaultVhost__\",\"mainId\":\"27B44832\",\"callbackUrl\":\"http://192.168.2.78:8080\"}"
+
+```
+
+- 返回参数:
+
+```json
+
+{
+    "taskId":"09b4b950-e304-49ca-b370-f499880d6422", //返回的任务id，这个id要存起来，因为完成任务回调或者任务中进度查询都需要此id
+    "callbakUrl":"http://192.168.2.33:8878/callmeByTaskEnding",//你指定的任务完成回调http链接
+    "createTime":"2021-01-18 22:08:43",//任务创建时间
+    "taskStatus":1,//任务状态
+    "processPercentage":0,//任务百分比
+    "playUrl":""//播放地址
+}
+
+```
+### 任务回调
+- 任务完成时系统会回调callbakUrl地址,告知调用方任务已完成，具体结构如下：
+
+```json
+{
+  "task": {
+    "cutMergeFileList": [ //任务涉及的录制文件列表
+      {
+        "dbId": 0,//数据库id
+        "filePath": "string",//文件路径
+        "startTime": "2021-01-18T14:05:05.624Z",//录制文件开始时间
+        "endTime": "2021-01-18T14:05:05.624Z",//录制文件结束时间
+        "fileSize": 0,//文件大小
+        "duration": 0,//视频时长
+        "cutStartPos": "string",//头部裁剪时间
+        "cutEndPos": "string"//尾部裁剪时间
+      }
+    ],
+    "taskId": "string",//任务id
+    "callbakUrl": "string",//回调地址
+    "createTime": "2021-01-18T14:05:05.624Z",//任务创建时间
+    "taskStatus": 0,//任务状态
+    "processPercentage": 0,//任务完成百分比
+    "playUrl": "string"//播放地址
+  },
+  "filePath": "string",//任务完成后的切片文件路径
+  "uri": "string",//任务完成后的切片文件访问地址
+  "fileSize": 0,//切片文件的大小
+  "duration": 0,//切片文件的时长
+  "status": 0,//切片文件状态
+  "timeConsuming": 0,//本次任务耗时时间（秒）
+  "request": {//请求结构
+    "startTime": "2021-01-18T14:05:05.624Z",
+    "endTime": "2021-01-18T14:05:05.624Z",
+    "mediaServerId": "string",
+    "app": "string",
+    "vhost": "string",
+    "mainId": "string",
+    "callbackUrl": "string"
+  }
+}
+```
+
 
