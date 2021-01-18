@@ -4,33 +4,33 @@
 ## 接口索引
 
 
-| 接口名称 | 说明 |
-| --- | --- |
-| [GetMediaServerList](#getmediaserverlist--%E8%8E%B7%E5%8F%96mediaserver%E5%88%97%E8%A1%A8) |  获取MediaServer列表 👍|
-| [GetMediaServerByMediaServerId](#getmediaserverbymediaserverid--%E6%A0%B9%E6%8D%AEmediaseverid%E8%8E%B7%E5%8F%96mediaserver%E4%BF%A1%E6%81%AF) | 根据MediaSeverId获取MediaServer信息|
-| [GetWaitForActiveVideoChannelList](#getwaitforactivevideochannellist--%E8%8E%B7%E5%8F%96%E6%9C%AA%E6%BF%80%E6%B4%BB%E7%9A%84%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81%E9%80%9A%E9%81%93%E5%88%97%E8%A1%A8) | 获取未激活的音视频流通道列表👍|
-| [ActiveVideoChannel](#activevideochannel-%E6%BF%80%E6%B4%BB%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81%E9%80%9A%E9%81%93) | 激活音视频流通道👍|
-| [AddVideoChannel](#addvideochannel-%E6%B7%BB%E5%8A%A0%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E9%80%9A%E9%81%93) | 添加一个音视频通道👍|
-| [ModifyVideoChannel](#modifyvideochannel-%E4%BF%AE%E6%94%B9%E9%9F%B3%E8%A7%86%E9%A2%91%E9%80%9A%E9%81%93%E5%8F%82%E6%95%B0) | 修改音视频通道参数👍|
-| [DeleteVideoChannel](#deletevideochannel-%E5%88%A0%E9%99%A4%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E9%80%9A%E9%81%93) | 删除一个音视频通道👍|
-| [GetVideoChannelList](#getvideochannellist-%E8%8E%B7%E5%8F%96%E9%9F%B3%E8%A7%86%E9%A2%91%E9%80%9A%E9%81%93%E5%88%97%E8%A1%A8) | 获取音视频通道列表👍|
-| [MediaServerOpenRtpPort](#mediaserveropenrtpport-%E7%94%B3%E8%AF%B7%E5%BC%80%E6%94%BE%E4%B8%80%E4%B8%AArtpserver) | 申请开放一个RtpServer|
-| [GetOnlineStreamInfoList](#getonlinestreaminfolist-%E8%8E%B7%E5%8F%96%E5%9C%A8%E7%BA%BF%E6%B5%81%E4%BF%A1%E6%81%AF) | 获取在线流信息👍|
-| [GetRecordFileList](#getrecordfilelist--%E8%8E%B7%E5%8F%96%E5%BD%95%E5%83%8F%E6%96%87%E4%BB%B6%E5%88%97%E8%A1%A8%E6%94%AF%E6%8C%81%E5%88%86%E9%A1%B5%E5%85%A8%E8%A1%A8%E6%9D%A1%E4%BB%B6) | 获取录像文件列表👍|
-| [SoftDeleteRecordFile](#softdeleterecordfile--%E8%BD%AF%E5%88%A0%E9%99%A4%E4%B8%80%E4%B8%AA%E5%BD%95%E5%88%B6%E6%96%87%E4%BB%B6) | 软删除一个录制文件👍|
-| [RestoreSoftDeleteRecordFile](#restoresoftdeleterecordfile--%E6%81%A2%E5%A4%8D%E8%A2%AB%E8%BD%AF%E5%88%A0%E9%99%A4%E7%9A%84%E5%BD%95%E5%88%B6%E6%96%87%E4%BB%B6) | 恢复被软删除的录制文件👍|
-| [DeleteRecordFile](#deleterecordfile--%E5%88%A0%E9%99%A4%E4%B8%80%E4%B8%AA%E5%BD%95%E5%88%B6%E6%96%87%E4%BB%B6) | 删除一个录制文件👍|
-| [DeleteRecordFileList](#deleterecordfilelist-%E7%AB%8B%E5%8D%B3%E5%88%A0%E9%99%A4%E4%B8%80%E6%89%B9%E5%BD%95%E5%88%B6%E6%96%87%E4%BB%B6) | 立即删除一批录制文件|
-| [SoftDeleteRecordFileList](#softdeleterecordfilelist-%E8%BD%AF%E5%88%A0%E9%99%A4%E4%B8%80%E6%89%B9%E5%BD%95%E5%88%B6%E6%96%87%E4%BB%B6) | 软删除一批录制文件|
-| [StartRecord](#startrecord--%E5%90%AF%E5%8A%A8%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81%E6%96%87%E4%BB%B6%E5%BD%95%E5%88%B6) | 启动音视频流文件录制|
-| [StopRecord](#stoprecord--%E5%81%9C%E6%AD%A2%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81%E6%96%87%E4%BB%B6%E5%BD%95%E5%88%B6) | 停止音视频流文件录制|
-| [AddStreamProxy](#addstreamproxy-%E4%BD%BF%E7%94%A8%E5%86%85%E7%BD%AE%E6%B5%81%E4%BB%A3%E7%90%86%E5%99%A8%E6%8B%89%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81) | 使用内置流代理器拉一个音视频流|
-| [AddFFmpegStreamProxy](#addffmpegstreamproxy-%E4%BD%BF%E7%94%A8ffmpeg%E6%B5%81%E4%BB%A3%E7%90%86%E5%99%A8%E6%8B%89%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81) | 使用FFmpeg流代理器拉一个音视频流|
-| [StreamLive](#streamlive-%E6%8E%A8%E6%8B%89%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81) | 推/拉一个音视频流👍|
-| [StreamStop](#streamstop-%E5%81%9C%E6%AD%A2%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81) | 停止一个音视频流👍|
-| [CutOrMergeVideoFile](#cutormergevideofile--%E6%B7%BB%E5%8A%A0%E8%A3%81%E5%89%AA%E5%90%88%E5%B9%B6%E4%BB%BB%E5%8A%A1) | 添加裁剪合并任务👍|
-| [GetMergeTaskStatus](#getmergetaskstatus--%E8%8E%B7%E5%8F%96%E8%A3%81%E5%89%AA%E5%90%88%E5%B9%B6%E4%BB%BB%E5%8A%A1%E7%9A%84%E8%BF%9B%E5%BA%A6) | 获取裁剪合并任务的进度👍|
-| [GetBacklogTaskList](#getbacklogtasklist-%E8%8E%B7%E5%8F%96%E8%A3%81%E5%89%AA%E5%90%88%E5%B9%B6%E4%BB%BB%E5%8A%A1%E7%9A%84%E7%A7%AF%E5%8E%8B%E5%88%97%E8%A1%A8) | 获取裁剪合并任务的积压列表|
+|序号| 接口名称 | 说明 |
+| --- | --- | --- |
+|1| [GetMediaServerList](#getmediaserverlist--%E8%8E%B7%E5%8F%96mediaserver%E5%88%97%E8%A1%A8) |  获取MediaServer列表 👍|
+|2| [GetMediaServerByMediaServerId](#getmediaserverbymediaserverid--%E6%A0%B9%E6%8D%AEmediaseverid%E8%8E%B7%E5%8F%96mediaserver%E4%BF%A1%E6%81%AF) | 根据MediaSeverId获取MediaServer信息|
+|3| [GetWaitForActiveVideoChannelList](#getwaitforactivevideochannellist--%E8%8E%B7%E5%8F%96%E6%9C%AA%E6%BF%80%E6%B4%BB%E7%9A%84%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81%E9%80%9A%E9%81%93%E5%88%97%E8%A1%A8) | 获取未激活的音视频流通道列表👍|
+|4| [ActiveVideoChannel](#activevideochannel-%E6%BF%80%E6%B4%BB%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81%E9%80%9A%E9%81%93) | 激活音视频流通道👍|
+|5| [AddVideoChannel](#addvideochannel-%E6%B7%BB%E5%8A%A0%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E9%80%9A%E9%81%93) | 添加一个音视频通道👍|
+|6| [ModifyVideoChannel](#modifyvideochannel-%E4%BF%AE%E6%94%B9%E9%9F%B3%E8%A7%86%E9%A2%91%E9%80%9A%E9%81%93%E5%8F%82%E6%95%B0) | 修改音视频通道参数👍|
+|7| [DeleteVideoChannel](#deletevideochannel-%E5%88%A0%E9%99%A4%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E9%80%9A%E9%81%93) | 删除一个音视频通道👍|
+|8| [GetVideoChannelList](#getvideochannellist-%E8%8E%B7%E5%8F%96%E9%9F%B3%E8%A7%86%E9%A2%91%E9%80%9A%E9%81%93%E5%88%97%E8%A1%A8) | 获取音视频通道列表👍|
+|9| [MediaServerOpenRtpPort](#mediaserveropenrtpport-%E7%94%B3%E8%AF%B7%E5%BC%80%E6%94%BE%E4%B8%80%E4%B8%AArtpserver) | 申请开放一个RtpServer|
+|10| [GetOnlineStreamInfoList](#getonlinestreaminfolist-%E8%8E%B7%E5%8F%96%E5%9C%A8%E7%BA%BF%E6%B5%81%E4%BF%A1%E6%81%AF) | 获取在线流信息👍|
+|11| [GetRecordFileList](#getrecordfilelist--%E8%8E%B7%E5%8F%96%E5%BD%95%E5%83%8F%E6%96%87%E4%BB%B6%E5%88%97%E8%A1%A8%E6%94%AF%E6%8C%81%E5%88%86%E9%A1%B5%E5%85%A8%E8%A1%A8%E6%9D%A1%E4%BB%B6) | 获取录像文件列表👍|
+|12| [SoftDeleteRecordFile](#softdeleterecordfile--%E8%BD%AF%E5%88%A0%E9%99%A4%E4%B8%80%E4%B8%AA%E5%BD%95%E5%88%B6%E6%96%87%E4%BB%B6) | 软删除一个录制文件👍|
+|13| [RestoreSoftDeleteRecordFile](#restoresoftdeleterecordfile--%E6%81%A2%E5%A4%8D%E8%A2%AB%E8%BD%AF%E5%88%A0%E9%99%A4%E7%9A%84%E5%BD%95%E5%88%B6%E6%96%87%E4%BB%B6) | 恢复被软删除的录制文件👍|
+|14| [DeleteRecordFile](#deleterecordfile--%E5%88%A0%E9%99%A4%E4%B8%80%E4%B8%AA%E5%BD%95%E5%88%B6%E6%96%87%E4%BB%B6) | 删除一个录制文件👍|
+|15| [DeleteRecordFileList](#deleterecordfilelist-%E7%AB%8B%E5%8D%B3%E5%88%A0%E9%99%A4%E4%B8%80%E6%89%B9%E5%BD%95%E5%88%B6%E6%96%87%E4%BB%B6) | 立即删除一批录制文件|
+|16| [SoftDeleteRecordFileList](#softdeleterecordfilelist-%E8%BD%AF%E5%88%A0%E9%99%A4%E4%B8%80%E6%89%B9%E5%BD%95%E5%88%B6%E6%96%87%E4%BB%B6) | 软删除一批录制文件|
+|17| [StartRecord](#startrecord--%E5%90%AF%E5%8A%A8%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81%E6%96%87%E4%BB%B6%E5%BD%95%E5%88%B6) | 启动音视频流文件录制|
+|18| [StopRecord](#stoprecord--%E5%81%9C%E6%AD%A2%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81%E6%96%87%E4%BB%B6%E5%BD%95%E5%88%B6) | 停止音视频流文件录制|
+|19| [AddStreamProxy](#addstreamproxy-%E4%BD%BF%E7%94%A8%E5%86%85%E7%BD%AE%E6%B5%81%E4%BB%A3%E7%90%86%E5%99%A8%E6%8B%89%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81) | 使用内置流代理器拉一个音视频流|
+|20| [AddFFmpegStreamProxy](#addffmpegstreamproxy-%E4%BD%BF%E7%94%A8ffmpeg%E6%B5%81%E4%BB%A3%E7%90%86%E5%99%A8%E6%8B%89%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81) | 使用FFmpeg流代理器拉一个音视频流|
+|21| [StreamLive](#streamlive-%E6%8E%A8%E6%8B%89%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81) | 推/拉一个音视频流👍|
+|22| [StreamStop](#streamstop-%E5%81%9C%E6%AD%A2%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81) | 停止一个音视频流👍|
+|23| [CutOrMergeVideoFile](#cutormergevideofile--%E6%B7%BB%E5%8A%A0%E8%A3%81%E5%89%AA%E5%90%88%E5%B9%B6%E4%BB%BB%E5%8A%A1) | 添加裁剪合并任务👍|
+|24| [GetMergeTaskStatus](#getmergetaskstatus--%E8%8E%B7%E5%8F%96%E8%A3%81%E5%89%AA%E5%90%88%E5%B9%B6%E4%BB%BB%E5%8A%A1%E7%9A%84%E8%BF%9B%E5%BA%A6) | 获取裁剪合并任务的进度👍|
+|25| [GetBacklogTaskList](#getbacklogtasklist-%E8%8E%B7%E5%8F%96%E8%A3%81%E5%89%AA%E5%90%88%E5%B9%B6%E4%BB%BB%E5%8A%A1%E7%9A%84%E7%A7%AF%E5%8E%8B%E5%88%97%E8%A1%A8) | 获取裁剪合并任务的积压列表|
 
 
 ## GetMediaServerList  获取MediaServer列表
