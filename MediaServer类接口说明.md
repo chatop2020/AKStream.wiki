@@ -1805,4 +1805,59 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/CutOrMergeVideoFile" -H  "acc
 }
 ```
 
+# GetMergeTaskStatus  获取裁剪合并任务的进度
 
+- 作用:当裁剪合并任务涉及文件较多，文件时长较长时，此任务运行时间也会比较久，为了实时了解任务执行状态，特提供获取任务进度的接口
+- 方法:HttpPost
+- 是否鉴权:是
+- 输入参数:
+- mediaServerId , 指定流媒体服务器
+- taskId , 创建添加任务时返回的任务id
+
+- 调用实例
+
+```
+curl -X GET "http://192.168.2.27:5800/MediaServer/GetMergeTaskStatus?mediaServerId=mediaServerId&taskId=mytaskId" -H  "accept: text/plain"
+```
+- 返回参数
+
+```json
+{
+  "taskId": "09b4b950-e304-49ca-b370-f499880d6422", //任务id
+  "callbakUrl": "http://192.168.2.33:8878/callmeByTaskEnding",//任务结束回调地址
+  "createTime": "2021-01-18 14:26:42",//任务创建时间
+  "taskStatus": 0,//任务状态
+  "processPercentage": 66,//任务进度
+  "playUrl": ""//播放地址
+}
+```
+
+# GetBacklogTaskList 获取裁剪合并任务的积压列表
+
+- 作用:裁剪合并任务同一时间不能过多，系统内置一个队列，按先进先出的顺序进行任务排序与执行，长时间没有执行任务时可以通过此接口查看任务是否正在积压状态
+- 方法:HttpGet
+- 是否鉴权:是
+- 输入参数:
+- mediaServerId , 流媒体服务器id
+- 调用实例
+
+```
+curl -X GET "http://192.168.2.27:5800/MediaServer/GetBacklogTaskList?mediaServerId=cjyo4hOBXQWARzm2" -H  "accept: text/plain"
+
+```
+- 返回参数
+
+```json
+{
+  "cutMergeTaskStatusResponseList": [//返回任务积压列表
+    {
+      "taskId": "string",
+      "callbakUrl": "string",
+      "createTime": "2021-01-18T14:31:07.416Z",
+      "taskStatus": 0,
+      "processPercentage": 0,
+      "playUrl": "string"
+    }
+  ]
+}
+```
