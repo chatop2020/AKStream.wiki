@@ -28,6 +28,7 @@
 | [AddFFmpegStreamProxy](#addffmpegstreamproxy-%E4%BD%BF%E7%94%A8ffmpeg%E6%B5%81%E4%BB%A3%E7%90%86%E5%99%A8%E6%8B%89%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81) | 使用FFmpeg流代理器拉一个音视频流|
 | [StreamLive](#streamlive-%E6%8E%A8%E6%8B%89%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81) | 推/拉一个音视频流👍|
 | [StreamStop](#streamstop-%E5%81%9C%E6%AD%A2%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81) | 停止一个音视频流👍|
+| [CutOrMergeVideoFile](#cutormergevideofile--%E6%B7%BB%E5%8A%A0%E8%A3%81%E5%89%AA%E5%90%88%E5%B9%B6%E4%BB%BB%E5%8A%A1) | 添加裁剪合并任务👍|
 | [待续](#待续) | 待续|
 
 
