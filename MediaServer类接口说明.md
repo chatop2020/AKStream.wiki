@@ -29,8 +29,8 @@
 | [StreamLive](#streamlive-%E6%8E%A8%E6%8B%89%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81) | 推/拉一个音视频流👍|
 | [StreamStop](#streamstop-%E5%81%9C%E6%AD%A2%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81) | 停止一个音视频流👍|
 | [CutOrMergeVideoFile](#cutormergevideofile--%E6%B7%BB%E5%8A%A0%E8%A3%81%E5%89%AA%E5%90%88%E5%B9%B6%E4%BB%BB%E5%8A%A1) | 添加裁剪合并任务👍|
-| [待续](#待续) | 待续|
-
+| [GetMergeTaskStatus](#getmergetaskstatus--%E8%8E%B7%E5%8F%96%E8%A3%81%E5%89%AA%E5%90%88%E5%B9%B6%E4%BB%BB%E5%8A%A1%E7%9A%84%E8%BF%9B%E5%BA%A6) | 获取裁剪合并任务的进度👍|
+| [GetBacklogTaskList](#getbacklogtasklist-%E8%8E%B7%E5%8F%96%E8%A3%81%E5%89%AA%E5%90%88%E5%B9%B6%E4%BB%BB%E5%8A%A1%E7%9A%84%E7%A7%AF%E5%8E%8B%E5%88%97%E8%A1%A8) | 获取裁剪合并任务的积压列表|
 
 
 ## GetMediaServerList  获取MediaServer列表
