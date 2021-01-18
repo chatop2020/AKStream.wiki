@@ -16,6 +16,17 @@
 | [GetVideoChannelList](#getvideochannellist-%E8%8E%B7%E5%8F%96%E9%9F%B3%E8%A7%86%E9%A2%91%E9%80%9A%E9%81%93%E5%88%97%E8%A1%A8) | 获取音视频通道列表|
 | [MediaServerOpenRtpPort](#mediaserveropenrtpport-%E7%94%B3%E8%AF%B7%E5%BC%80%E6%94%BE%E4%B8%80%E4%B8%AArtpserver) | 申请开放一个RtpServer|
 | [GetOnlineStreamInfoList](#getonlinestreaminfolist-%E8%8E%B7%E5%8F%96%E5%9C%A8%E7%BA%BF%E6%B5%81%E4%BF%A1%E6%81%AF) | 获取在线流信息|
+| [GetRecordFileList](#getrecordfilelist--%E8%8E%B7%E5%8F%96%E5%BD%95%E5%83%8F%E6%96%87%E4%BB%B6%E5%88%97%E8%A1%A8%E6%94%AF%E6%8C%81%E5%88%86%E9%A1%B5%E5%85%A8%E8%A1%A8%E6%9D%A1%E4%BB%B6) | 获取录像文件列表|
+| [SoftDeleteRecordFile](#softdeleterecordfile--%E8%BD%AF%E5%88%A0%E9%99%A4%E4%B8%80%E4%B8%AA%E5%BD%95%E5%88%B6%E6%96%87%E4%BB%B6) | 软删除一个录制文件|
+| [RestoreSoftDeleteRecordFile](#restoresoftdeleterecordfile--%E6%81%A2%E5%A4%8D%E8%A2%AB%E8%BD%AF%E5%88%A0%E9%99%A4%E7%9A%84%E5%BD%95%E5%88%B6%E6%96%87%E4%BB%B6) | 恢复被软删除的录制文件|
+| [DeleteRecordFile](#deleterecordfile--%E5%88%A0%E9%99%A4%E4%B8%80%E4%B8%AA%E5%BD%95%E5%88%B6%E6%96%87%E4%BB%B6) | 删除一个录制文件|
+| [DeleteRecordFileList](#deleterecordfilelist-%E7%AB%8B%E5%8D%B3%E5%88%A0%E9%99%A4%E4%B8%80%E6%89%B9%E5%BD%95%E5%88%B6%E6%96%87%E4%BB%B6) | 立即删除一批录制文件|
+| [SoftDeleteRecordFileList](#softdeleterecordfilelist-%E8%BD%AF%E5%88%A0%E9%99%A4%E4%B8%80%E6%89%B9%E5%BD%95%E5%88%B6%E6%96%87%E4%BB%B6) | 软删除一批录制文件|
+| [StartRecord](#startrecord--%E5%90%AF%E5%8A%A8%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81%E6%96%87%E4%BB%B6%E5%BD%95%E5%88%B6) | 启动音视频流文件录制|
+| [AddStreamProxy](#addstreamproxy-%E4%BD%BF%E7%94%A8%E5%86%85%E7%BD%AE%E6%B5%81%E4%BB%A3%E7%90%86%E5%99%A8%E6%8B%89%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81) | 使用内置流代理器拉一个音视频流|
+| [AddFFmpegStreamProxy](#addffmpegstreamproxy-%E4%BD%BF%E7%94%A8ffmpeg%E6%B5%81%E4%BB%A3%E7%90%86%E5%99%A8%E6%8B%89%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81) | 使用FFmpeg流代理器拉一个音视频流|
+| [StreamLive](#streamlive-%E6%8E%A8%E6%8B%89%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81) | 推/拉一个音视频流|
+| [StreamStop](#streamstop-%E5%81%9C%E6%AD%A2%E4%B8%80%E4%B8%AA%E9%9F%B3%E8%A7%86%E9%A2%91%E6%B5%81) | 停止一个音视频流|
 | [待续](#待续) | 待续|
 
 
@@ -1499,7 +1510,8 @@ curl -X GET "http://192.168.2.27:5800/MediaServer/StartRecord?mediaServerId=cjyo
 {
   "code": 0, //0 为成功，其他为失败
   "result": true //具体的状态
-}```
+}
+```
 
 
 # StopRecord  停止音视频流文件录制
@@ -1524,6 +1536,7 @@ curl -X GET "http://192.168.2.27:5800/MediaServer/StopRecord?mediaServerId=cjyo4
   "result": true //具体的状态
 }
 ```
+
 
 # AddStreamProxy 使用内置流代理器拉一个音视频流
 - 作用:使用内置拉流器拉一个非GB28181类型的音视频流，可以拉取rtsp,http,rtmp等方式提供的流，在AKStream正常体系中此接口不需要被用到，AKStream的推拉流相关功能已经涵盖此接口功能，只有应用程序希望自己控制某些通道的推拉流时才会被用到，使用此接口时，请保证数据库中AutoLive字段为0
