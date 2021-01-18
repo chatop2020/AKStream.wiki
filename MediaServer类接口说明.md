@@ -1234,3 +1234,459 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/GetOnlineStreamInfoList" -H  
 }
 ```
 
+# GetRecordFileList  获取录像文件列表（支持分页,全表条件）
+
+- 作用:此接口获取录制的音视频文件列表，支持分页，排序，全表条件查询
+- 方法:HttpPost
+- 是否鉴权:是
+- 输入参数:
+- 对象结构
+
+```json
+{
+  "pageIndex": 1, //页码，从1开始
+  "pageSize": 10, //每页多少行记录
+  "orderBy": [//可以多个排序字段
+    {
+      "fieldName": "endTime", //数据库中的字段
+      "orderByDir": "DESC" //排序方法
+    }
+  ],
+  "id": null,//设置为null,表示不把此字段作为查询条件
+  "mainId": null,
+  "mediaServerId": "string",//字符串字段设置为string,表示不把此字段作为查询条件
+  "mediaServerIp": "string",
+  "channelName": "string",
+  "departmentId": "string",
+  "departmentName": "string",
+  "pDepartmentId": "string",
+  "pDepartmentName": "string",
+  "deviceId": "string",
+  "channelId": "string",
+  "videoSrcUrl": "string",
+  "ipV4Address": "string",
+  "ipV6Address": "string",
+  "startTime": null,//时间字段设置为null,表示不把此字段做为查询条件
+  "endTime": null,
+  "duration": null,
+  "videoPath": "string",
+  "fileSize": null,
+  "vhost": "string",
+  "streamid": "string",
+  "app": "string",
+  "downloadUrl": "string",
+  "createTime": null,
+  "updateTime": null,
+  "recordDate": "string",
+  "undo": null,//bool型字段设置成null,表示不把此字段做为查询条件
+  "deleted": null
+}
+```
+
+- 调用实例:
+
+```
+curl -X POST "http://192.168.2.27:5800/MediaServer/GetRecordFileList" -H  "accept: text/plain" -H  "Content-Type: application/json-patch+json" -d "{\"pageIndex\":1,\"pageSize\":10,\"orderBy\":[{\"fieldName\":\"endTime\",\"orderByDir\":\"DESC\"}],\"id\":null,\"mainId\":null,\"mediaServerId\":\"string\",\"mediaServerIp\":\"string\",\"channelName\":\"string\",\"departmentId\":\"string\",\"departmentName\":\"string\",\"pDepartmentId\":\"string\",\"pDepartmentName\":\"string\",\"deviceId\":\"string\",\"channelId\":\"string\",\"videoSrcUrl\":\"string\",\"ipV4Address\":\"string\",\"ipV6Address\":\"string\",\"startTime\":null,\"endTime\":null,\"duration\":null,\"videoPath\":\"string\",\"fileSize\":null,\"vhost\":\"string\",\"streamid\":\"string\",\"app\":\"string\",\"downloadUrl\":\"string\",\"createTime\":null,\"updateTime\":null,\"recordDate\":\"string\",\"undo\":null,\"deleted\":null}"
+
+```
+
+- 返回参数:
+
+```json
+{
+  "recordFileList": [//返回的是列表，并以请求中的排序要求进行排序
+    {
+      "id": 11,
+      "mainId": "27B44832",
+      "mediaServerId": "cjyo4hOBXQWARzm2",
+      "mediaServerIp": "192.168.2.27",
+      "channelName": "测试",
+      "departmentId": "330200",
+      "departmentName": "宁波",
+      "pDepartmentId": "330200",
+      "pDepartmentName": "宁波",
+      "deviceId": "34020000001110000001",
+      "channelId": "34020000001320000011",
+      "startTime": "2021-01-18 11:16:43",
+      "endTime": "2021-01-18 11:18:43",
+      "duration": 120,//此文件时长（秒）
+      "videoPath": "/home/cdtnb/innerDisk/record/rtp/27B44832/2021-01-18/11-16-43.mp4",//文件存储的位置 
+      "fileSize": 15104610,//文件大小(byte)
+      "vhost": "__defaultVhost__",
+      "streamid": "27B44832",
+      "app": "rtp",
+      "downloadUrl": "http://192.168.2.27:6880/home/cdtnb/innerDisk/record/rtp/27B44832/2021-01-18/11-16-43.mp4",//文件下载与播放地址
+      "createTime": "2021-01-18 11:18:43",
+      "updateTime": "2021-01-18 11:18:43",
+      "recordDate": "2021-01-18",
+      "undo": false,//是否可恢复删除
+      "deleted": false//是否已删除状态
+    },
+    {
+      "id": 10,
+      "mainId": "27B44832",
+      "mediaServerId": "cjyo4hOBXQWARzm2",
+      "mediaServerIp": "192.168.2.27",
+      "channelName": "测试",
+      "departmentId": "330200",
+      "departmentName": "宁波",
+      "pDepartmentId": "330200",
+      "pDepartmentName": "宁波",
+      "deviceId": "34020000001110000001",
+      "channelId": "34020000001320000011",
+      "startTime": "2021-01-18 11:14:43",
+      "endTime": "2021-01-18 11:16:43",
+      "duration": 120,
+      "videoPath": "/home/cdtnb/innerDisk/record/rtp/27B44832/2021-01-18/11-14-43.mp4",
+      "fileSize": 15090767,
+      "vhost": "__defaultVhost__",
+      "streamid": "27B44832",
+      "app": "rtp",
+      "downloadUrl": "http://192.168.2.27:6880/home/cdtnb/innerDisk/record/rtp/27B44832/2021-01-18/11-14-43.mp4",
+      "createTime": "2021-01-18 11:16:43",
+      "updateTime": "2021-01-18 11:16:43",
+      "recordDate": "2021-01-18",
+      "undo": false,
+      "deleted": false
+    }
+      ],
+  "request": {//请求结构
+    "mediaServerId": "string",
+    "mediaServerIp": "string",
+    "channelName": "string",
+    "departmentId": "string",
+    "departmentName": "string",
+    "pDepartmentId": "string",
+    "pDepartmentName": "string",
+    "deviceId": "string",
+    "channelId": "string",
+    "videoSrcUrl": "string",
+    "ipV4Address": "string",
+    "ipV6Address": "string",
+    "videoPath": "string",
+    "vhost": "string",
+    "streamid": "string",
+    "app": "string",
+    "downloadUrl": "string",
+    "recordDate": "string",
+    "pageIndex": 1,
+    "pageSize": 2,
+    "orderBy": [
+      {
+        "fieldName": "endTime",
+        "orderByDir": "DESC"
+      }
+    ]
+  },
+  "total": 11
+}
+```
+
+# SoftDeleteRecordFile  软删除一个录制文件
+
+- 作用:对一个录制文件进行软删除，此接口删除的文件不会立即真正删除，只是在数据库中做Deleted的标记，并且使数据库中UnDo字段为1,表示这个删除可以被恢复；在被删除后的24小时内可以通过恢复软删除接口对其进行恢复；24小时以后没有恢复的将真正被删除，真正删除后数据库中Deleted字段依然是1，而Undo字段将设置成0,表示没有机会再对其进行删除恢复，因为此字段对应的音视频文件被彻底从磁盘上删除。
+- 方法:HttpGet
+- 是否鉴权:是
+- 输入参数:
+- dbId ，数据库中音视频文件的Id(主键)
+- 调用实例:
+
+```
+curl -X GET "http://192.168.2.27:5800/MediaServer/SoftDeleteRecordFile?dbId=1" -H  "accept: text/plain"
+
+```
+
+- 返回参数:
+
+bool:true/false  成功或失败
+
+# RestoreSoftDeleteRecordFile  恢复被软删除的录制文件
+
+- 作用:恢复一个被软删除的录制文件，被软删除后的文件在小24小时内有机会被恢复，恢复后数据库Deleted字段被设置为0,UnDo字段被设置成0。
+- 方法:HttpGet
+- 是否鉴权:是
+- 输入参数:
+- dbId ，数据库中音视频文件的Id(主键)
+- 调用实例:
+
+```
+curl -X GET "http://192.168.2.27:5800/MediaServer/SoftDeleteRecordFile?dbId=14" -H  "accept: text/plain"
+
+```
+
+- 返回参数:
+
+bool:true/false  成功或失败
+
+# DeleteRecordFile  删除一个录制文件
+
+- 作用:真正立即删除一个录制文件，文件被删除后数据库中Deleted字段为1，UnDo字段为0，磁盘对应文件被删除
+- 方法:HttpGet
+- 是否鉴权:是
+- 输入参数:
+- dbId ，数据库中音视频文件的Id(主键)
+- 调用实例:
+
+```
+curl -X GET "http://192.168.2.27:5800/MediaServer/DeleteRecordFile?dbId=20" -H  "accept: text/plain"
+
+```
+
+- 返回参数:
+
+bool:true/false  成功或失败
+
+
+# DeleteRecordFileList 立即删除一批录制文件
+- 作用:真正立即删除一批录制文件，文件被删除后数据库中Deleted字段为1，UnDo字段为0，磁盘对应文件被删除
+- 方法:HttpPost
+- 是否鉴权:是
+- 输入参数:
+- dbId列表(List<long>)，数据库中音视频文件的Id(主键)
+- 调用实例:
+
+```
+curl -X POST "http://192.168.2.27:5800/MediaServer/DeleteRecordFileList" -H  "accept: text/plain" -H  "Content-Type: application/json-patch+json" -d "[9,10]"
+
+```
+
+- 返回参数:
+
+```json
+{
+  "pathList": []//部分未被删除的文件列表（删除有异常的话），返回列表为空时表示所有文件删除成功
+}
+```
+
+# SoftDeleteRecordFileList 软删除一批录制文件
+- 作用:不会真正立即删除这批录制文件，文件被删除后数据库中Deleted字段为1，UnDo字段为1，24小时以后再作真正的磁盘对应文件被删除
+- 方法:HttpPost
+- 是否鉴权:是
+- 输入参数:
+- dbId列表(List<long>)，数据库中音视频文件的Id(主键)
+- 调用实例:
+
+```
+curl -X POST "http://192.168.2.27:5800/MediaServer/SoftDeleteRecordFileList" -H  "accept: text/plain" -H  "Content-Type: application/json-patch+json" -d "[20,21]"
+
+```
+
+- 返回参数:
+
+```json
+{
+  "pathList": []//部分未被删除的文件列表（删除有异常的话），返回列表为空表示全部删除成功
+}
+```
+
+# StartRecord  启动音视频流文件录制
+- 作用:对某个音视频通道进行音视频文件录制，在AKStream的正常体系内，此接口不需要使用，AKStream的录制计划已经涵盖了这个接口的功能，只有应用程序希望自己控制相关录制音视频文件功能时才会被用到
+- 方法:HttpGet
+- 是否鉴权:是
+- 输入参数:
+- mediaServerId  流媒体服务器的id
+- mainId   音视频流通道id
+- 调用实例:
+
+```
+curl -X GET "http://192.168.2.27:5800/MediaServer/StartRecord?mediaServerId=cjyo4hOBXQWARzm2&mainId=streamId" -H  "accept: text/plain"
+
+```
+
+- 返回参数:
+
+```json
+{
+  "code": 0, //0 为成功，其他为失败
+  "result": true //具体的状态
+}```
+
+
+# StopRecord  停止音视频流文件录制
+- 作用:停止某个音视频通道进行音视频文件录制，在AKStream的正常体系内，此接口不需要使用，AKStream的录制计划已经涵盖了这个接口的功能，只有应用程序希望自己控制相关录制音视频文件功能时才会被用到
+- 方法:HttpGet
+- 是否鉴权:是
+- 输入参数:
+- mediaServerId  流媒体服务器的id
+- mainId   音视频流通道id
+- 调用实例:
+
+```
+curl -X GET "http://192.168.2.27:5800/MediaServer/StopRecord?mediaServerId=cjyo4hOBXQWARzm2&mainId=streamId" -H  "accept: text/plain"
+
+```
+
+- 返回参数:
+
+```json
+{
+  "code": 0, //0 为成功，其他为失败
+  "result": true //具体的状态
+}
+```
+
+# AddStreamProxy 使用内置流代理器拉一个音视频流
+- 作用:使用内置拉流器拉一个非GB28181类型的音视频流，可以拉取rtsp,http,rtmp等方式提供的流，在AKStream正常体系中此接口不需要被用到，AKStream的推拉流相关功能已经涵盖此接口功能，只有应用程序希望自己控制某些通道的推拉流时才会被用到，使用此接口时，请保证数据库中AutoLive字段为0
+- 方法:HttpGet
+- 是否鉴权:是
+- 输入参数:
+- mediaServerId  流媒体服务器的id
+- mainId   音视频流通道id
+- 调用实例:
+
+```
+curl -X GET "http://192.168.2.27:5800/MediaServer/AddStreamProxy?mediaServerId=cjyo4hOBXQWARzm2&mainId=streamId" -H  "accept: text/plain"
+
+```
+
+- 返回参数:
+
+```json
+{
+  "mediaServerId": "string",//流媒体服务器id
+  "mediaServerIp": "string",//流媒体服务器ip
+  "streamIp": "string",//流ip
+  "streamTcpId": "string",//流tcpid
+  "params": "string",//流参数
+  "rptPort": 0,//rtp端口
+  "streamPort": 0,//stream端口
+  "startTime": "2021-01-18T04:00:39.291Z",//录制开始时间
+  "vhost": "string",//vhost
+  "app": "string",//app
+  "stream": "string",//streamid=mainid
+  "playUrl": [//播放地址
+    "string"
+  ],
+  "ssrc": 0,//ssrc
+  "isRecorded": true,//是否正在录制
+  "pushSocketType": 0,//拉流socket类型
+  "playerList": [//播放者列表
+    {
+      "playerId": "string",//播放者tcpid
+      "ipAddress": "string",//播放者ip地址
+      "port": 0,//播放者端口
+      "params": "string",//参数
+      "startTime": "2021-01-18T04:00:39.291Z"//播放开始时间
+    }
+  ]
+}
+
+```
+
+# AddFFmpegStreamProxy 使用FFmpeg流代理器拉一个音视频流
+- 作用:使用FFmpeg拉流器拉一个非GB28181类型的音视频流，可以拉取rtsp,http,rtmp等所有ffmpeg支持方式提供的流，在AKStream正常体系中此接口不需要被用到，AKStream的推拉流相关功能已经涵盖此接口功能，只有应用程序希望自己控制某些通道的推拉流时才会被用到，使用此接口时，请保证数据库中AutoLive字段为0
+- 方法:HttpGet
+- 是否鉴权:是
+- 输入参数:
+- mediaServerId  流媒体服务器的id
+- mainId   音视频流通道id
+- 调用实例:
+
+```
+curl -X GET "http://192.168.2.27:5800/MediaServer/AddFFmpegStreamProxy?mediaServerId=cjyo4hOBXQWARzm2&mainId=streamId" -H  "accept: text/plain"
+
+```
+
+- 返回参数:
+
+```json
+{
+  "mediaServerId": "string",//流媒体服务器id
+  "mediaServerIp": "string",//流媒体服务器ip
+  "streamIp": "string",//流ip
+  "streamTcpId": "string",//流tcpid
+  "params": "string",//流参数
+  "rptPort": 0,//rtp端口
+  "streamPort": 0,//stream端口
+  "startTime": "2021-01-18T04:00:39.291Z",//录制开始时间
+  "vhost": "string",//vhost
+  "app": "string",//app
+  "stream": "string",//streamid=mainid
+  "playUrl": [//播放地址
+    "string"
+  ],
+  "ssrc": 0,//ssrc
+  "isRecorded": true,//是否正在录制
+  "pushSocketType": 0,//拉流socket类型
+  "playerList": [//播放者列表
+    {
+      "playerId": "string",//播放者tcpid
+      "ipAddress": "string",//播放者ip地址
+      "port": 0,//播放者端口
+      "params": "string",//参数
+      "startTime": "2021-01-18T04:00:39.291Z"//播放开始时间
+    }
+  ]
+}
+
+```
+
+# StreamLive 推/拉一个音视频流
+- 作用:这个接口是AKStream中正统的推/拉一个音视频流的方法，此方法根据数据库字段情况自动选择使用GB28181方式推流或使用内置拉流器或使用FFMpeg拉流器进行流的推入或拉取工作，这个接口会自动判断什么流该用什么方式推入或拉取，所以应用程序应尽量使用此接口进行推拉流
+- 方法:HttpGet
+- 是否鉴权:是
+- 输入参数:
+- mediaServerId  流媒体服务器的id
+- mainId   音视频流通道id
+- 调用实例:
+
+```
+curl -X GET "http://192.168.2.27:5800/MediaServer/StreamLive?mediaServerId=cjyo4hOBXQWARzm2&mainId=streamId" -H  "accept: text/plain"
+
+```
+
+- 返回参数:
+
+```json
+{
+  "mediaServerId": "string",//流媒体服务器id
+  "mediaServerIp": "string",//流媒体服务器ip
+  "streamIp": "string",//流ip
+  "streamTcpId": "string",//流tcpid
+  "params": "string",//流参数
+  "rptPort": 0,//rtp端口
+  "streamPort": 0,//stream端口
+  "startTime": "2021-01-18T04:00:39.291Z",//录制开始时间
+  "vhost": "string",//vhost
+  "app": "string",//app
+  "stream": "string",//streamid=mainid
+  "playUrl": [//播放地址
+    "string"
+  ],
+  "ssrc": 0,//ssrc
+  "isRecorded": true,//是否正在录制
+  "pushSocketType": 0,//拉流socket类型
+  "playerList": [//播放者列表
+    {
+      "playerId": "string",//播放者tcpid
+      "ipAddress": "string",//播放者ip地址
+      "port": 0,//播放者端口
+      "params": "string",//参数
+      "startTime": "2021-01-18T04:00:39.291Z"//播放开始时间
+    }
+  ]
+}
+
+```
+
+
+# StreamStop 停止一个音视频流
+- 作用:这个接口是AKStream中正统的停止音视频流的方法，应用程序应尽量使用此接口进行推拉流；此接口会自动正确判断该使用什么方式进行断流
+- 方法:HttpGet
+- 是否鉴权:是
+- 输入参数:
+- mediaServerId  流媒体服务器的id
+- mainId   音视频流通道id
+- 调用实例:
+
+```
+curl -X GET "http://192.168.2.27:5800/MediaServer/StreamStop?mediaServerId=cjyo4hOBXQWARzm2&mainId=streamId" -H  "accept: text/plain"
+
+```
+
+- 返回参数:
+bool:true/false 成功或失败
+
+
+
+
