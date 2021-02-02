@@ -106,7 +106,7 @@
 - "UseSsl" 配置ZLMediaKit是否启用SSL，如果设置成true,在推拉流所生成的playUrl列表中将会有https,rtsps,rtmps,wss地址
 - "MinRtpPort" rtp端口范围低端
 - "MaxRtpPort" rtp端口范围高端
-- "RandomPort" rtp端口由zlm自动生成，不再应用MinRtpPort与MaxRtpPort的范围限制
+- "RandomPort" 此配置为true时rtp端口由zlm自动生成，不再应用MinRtpPort与MaxRtpPort的范围限制
 - "FFmpegPath" ffmpeg的可执行文件绝对路径
 -  "AccessKey": 访问webpai的鉴权key,与AKStreamWeb.json中的AccessKey同样的作用
 - "RtpPortCdTime" 被使用过的端口被释放后多少时间后才可以再次使用，端口冷却时间
