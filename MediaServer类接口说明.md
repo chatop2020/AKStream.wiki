@@ -592,6 +592,7 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/GetWaitForActiveVideoChannelL
       "videoDeviceType": "NVR",//设备类型,NVR,IPC,DVR,UNKNOW可选 
       "autoVideo": true,//是否自动推拉流标记
       "autoRecord": true,//是否自动录制标记
+      "recordSecs": 0, //小于等于0或者为null时，将不会启用自定义录制切片时间，大于0时将应用此录制切片时间，单位为秒
       "ipV4Address": "192.168.2.75",//设备ipv4地址
       "ipV6Address": "::ffff:192.168.2.75",设备ipv6地址
       "hasPtz": false,//设备是否有云台
@@ -643,6 +644,7 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/GetWaitForActiveVideoChannelL
   "videoDeviceType": "NVR",//AKStream中枚举类型的字段可以传枚举的String也可以传枚举的值，比如这个字段传NVR或传0的效果是一样的
   "autoVideo": true,//要求自动推拉流，系统会自动推拉这个流
   "autoRecord": true,//要求自动录制流视频文件，系统会自动对它进行录制
+  "recordSecs": 0, //小于等于0或者为null时，将不会启用自定义录制切片时间，大于0时将应用此录制切片时间，单位为秒
   "recordPlanName": "string",//不做更新
   "ipV4Address": "string",//不做更新
   "ipV6Address": "string",//不做更新
@@ -683,6 +685,7 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/ActiveVideoChannel?mainId=237
   "videoDeviceType": "NVR",
   "autoVideo": true,
   "autoRecord": true,
+  "recordSecs": 0, //小于等于0或者为null时，将不会启用自定义录制切片时间，大于0时将应用此录制切片时间，单位为秒
   "ipV4Address": "192.168.2.75",
   "ipV6Address": "::ffff:192.168.2.75",
   "hasPtz": false,
@@ -726,6 +729,7 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/ActiveVideoChannel?mainId=237
   "videoDeviceType": "IPC",//设备类型是ipc
   "autoVideo": false,//不要自动拉流，通过StreamLive接口手动发起
   "autoRecord": false,//不要自动录制，通过RecordStart接口手动发起
+  "recordSecs": 0, //小于等于0或者为null时，将不会启用自定义录制切片时间，大于0时将应用此录制切片时间，单位为秒
   "recordPlanName": "string",//录制计划没有，留空或写null或写string都是不设置不更新的意思
   "ipV4Address": "192.168.2.164",//ipc的ip地址
   "ipV6Address": "string",//ipv6,不知道不设置，写string即可
@@ -769,6 +773,7 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/AddVideoChannel" -H  "accept:
   "videoDeviceType": "IPC",
   "autoVideo": false,
   "autoRecord": false,
+  "recordSecs": 0, //小于等于0或者为null时，将不会启用自定义录制切片时间，大于0时将应用此录制切片时间，单位为秒
   "ipV4Address": "192.168.2.164",
   "hasPtz": false,
   "rtpWithTcp": false,
@@ -805,6 +810,7 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/AddVideoChannel" -H  "accept:
   "videoDeviceType": 0,
   "autoVideo": true,
   "autoRecord": true,
+  "recordSecs": 0, //小于等于0或者为null时，将不会启用自定义录制切片时间，大于0时将应用此录制切片时间，单位为秒
   "recordPlanName": "string",
   "ipV4Address": "string",
   "ipV6Address": "string",
@@ -847,6 +853,7 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/ModifyVideoChannel?mainId=922
   "videoDeviceType": "IPC",
   "autoVideo": true,
   "autoRecord": true,
+  "recordSecs": 0, //小于等于0或者为null时，将不会启用自定义录制切片时间，大于0时将应用此录制切片时间，单位为秒
   "ipV4Address": "127.0.0.1",
   "hasPtz": true,
   "rtpWithTcp": true,
@@ -912,6 +919,7 @@ bool:true/false  true表示成功，false表示失败
   "videoDeviceType": 0,
   "autoVideo": true,
   "autoRecord": true,
+  "recordSecs": 0, //小于等于0或者为null时，将不会启用自定义录制切片时间，大于0时将应用此录制切片时间，单位为秒
   "recordPlanName": "string",
   "ipV4Address": "string",
   "ipV6Address": "string",
@@ -967,6 +975,7 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/GetVideoChannelList" -H  "acc
       "videoDeviceType": "NVR",
       "autoVideo": true,
       "autoRecord": true,
+      "recordSecs": 0, //小于等于0或者为null时，将不会启用自定义录制切片时间，大于0时将应用此录制切片时间，单位为秒
       "ipV4Address": "192.168.2.75",
       "ipV6Address": "::ffff:192.168.2.75",
       "hasPtz": true,
@@ -996,6 +1005,7 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/GetVideoChannelList" -H  "acc
       "videoDeviceType": "NVR",
       "autoVideo": true,
       "autoRecord": true,
+      "recordSecs": 0, //小于等于0或者为null时，将不会启用自定义录制切片时间，大于0时将应用此录制切片时间，单位为秒
       "ipV4Address": "192.168.2.75",
       "ipV6Address": "::ffff:192.168.2.75",
       "hasPtz": false,
