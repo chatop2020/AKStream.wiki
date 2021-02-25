@@ -1,4 +1,13 @@
 # 更新情况
+## 较大更新时会做出相关说明
+
+## 2021-02-25
+- 考虑取消SystemInfoLibrary的第三方库，由于此库导致ARM操作系统无法运行
+- 取消SystemInfoLibrary第三方库的硬件信息获取功能
+- 增加MemoryMacValue类用于获取Mac下的内存信息
+- 重新启用MemoryLinuxValue类用于取代SystemInfoLibrary库的相关功能
+- 修正了一个空闲内存计算错误的问题
+
 ## 2021-02-04
 - 对GB28181 Sip网关异常情况做了较多完善
 - 优化各种代码结构与问题的修复
