@@ -89,6 +89,7 @@
   "MinRtpPort": 10001,
   "MaxRtpPort": 20000,
   "RandomPort": false,
+  "RecordSec": 120,
   "FFmpegPath": "/usr/local/bin/ffmpeg",
   "AccessKey": "O7O4S089-PGDW6HTM-T4CV6K74-V6RIP1I6-9300G54F-Z03TI40Q",
   "RtpPortCdTime": 3600,
@@ -107,6 +108,7 @@
 - "MinRtpPort" rtp端口范围低端
 - "MaxRtpPort" rtp端口范围高端
 - "RandomPort" 此配置为true时rtp端口由zlm自动生成，不再应用MinRtpPort与MaxRtpPort的范围限制
+- "RecordSec" 此配置与ZLMediakit中的[record]->filesecends对应，配置RecordSec大于0时将在AKStreamKeeper启动时将ZLMediakit的[record]->filesecends改成RecordSec所配置的值，以设置录制切片时长，RecordSec单位为秒
 - "FFmpegPath" ffmpeg的可执行文件绝对路径
 -  "AccessKey": 访问webpai的鉴权key,与AKStreamWeb.json中的AccessKey同样的作用
 - "RtpPortCdTime" 被使用过的端口被释放后多少时间后才可以再次使用，端口冷却时间
