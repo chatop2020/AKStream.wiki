@@ -81,6 +81,7 @@
   "WebApiPort": 6880,
   "MediaServerPath": "/Users/chatop/Projects/Clion/ZLMediaKit/release/mac/Debug/MediaServer",
   "AkStreamWebRegisterUrl": "http://127.0.0.1:5800/MediaServer/WebHook/MediaServerKeepAlive",
+  "CutMergeFilePath": "/User/chatop/Projects/CutMergeFile",
   "CustomRecordPathList": [
     "/Users/chatop/Downloads/record1",
     "/Users/chatop/Downloads/record2"
@@ -103,6 +104,7 @@
 - "WebApiPort" WebApi服务端口，默认6880
 - "MediaServerPath" ZLMediaServer的MediaServer可执行文件的绝对路径
 - "AkStreamWebRegisterUrl" AKStreamWeb的AKStreamKeeper注册和心跳的地址
+- "CutMergeFilePath" 指定裁剪合并任务的输出文件存放位置
 - "CustomRecordPathList" 自定义录制文件保存路径，可以多个，实际使用中选择其中一个来使用，选择的逻辑是哪个空闲空间大就选哪个
 - "UseSsl" 配置ZLMediaKit是否启用SSL，如果设置成true,在推拉流所生成的playUrl列表中将会有https,rtsps,rtmps,wss地址
 - "MinRtpPort" rtp端口范围低端
