@@ -8,6 +8,7 @@
 
 --------
 ## AKStreamWeb的配置文件
+
 ### AKStreamWeb.json
 
 ```json
@@ -18,8 +19,8 @@
   "WebApiPort": 5800,
   "AccessKey": "047I4WS1-U51UBO6W-1J4BT21P-MF17IT99-92J8WIHU-944Q4KIW",
   "HttpClientTimeoutSec": 5,
-  "WaitEventTimeOutSec" : 10000,
-  "WaitSipRequestTimeOutSec" : 5000
+  "WaitEventTimeOutMSec" : 10000,
+  "WaitSipRequestTimeOutMSec" : 5000
 }
 ```
 
@@ -29,8 +30,8 @@
 - "WebApiPort" AKStreamWeb的WebApi监听端口，默认5800
 - "AccessKey" 此字段为访问AKStreamWeb的WebApi时的鉴权密钥，当AKStream程序非Debug模式编译时，访问WebApi接口需要在http请求头上携带AccessKey及其值，系统校验AccessKey,通过则执行相关流程，通不过则报错给http客户端
 - "HttpClientTimeoutSec" 调用http webapi时的超时时间（秒）
-- "WaitEventTimeOutSec" 等待ZLMediakit等外部事件时的超时时间
-- "WaitSipRequestTimeOutSec" Sip网关发送请求到回复的超时时间
+- "WaitEventTimeOutMSec" 等待ZLMediakit等外部事件时的超时时间(毫秒)
+- "WaitSipRequestTimeOutMSec" Sip网关发送请求到回复的超时时间(毫秒)
 
 ### SipServerConfig.json
 
