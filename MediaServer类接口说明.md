@@ -1097,13 +1097,14 @@ curl -X GET "http://192.168.2.27:5800/MediaServer/MediaServerOpenRtpPort?mediaSe
   "mediaServerId": "string",//指定获取某个流媒体服务器的在线流信息，传string,null,空或不传都表示不应用此条件
   "mainId": "string",//指定获取某个音视频流的在线流信息，传string,null,空或不传都表示不应用此条件
   "videoChannelIp": "string"//指定某个ip地址的音视频流在线信息，，传string,null,空或不传都表示不应用此条件
+  "StreamSourceType": 0 //指定流来源类型  Live直播,PlayBack回放,ALL全部
 }
 ```
 
 - 调用实例:
 
 ```
-curl -X POST "http://192.168.2.27:5800/MediaServer/GetOnlineStreamInfoList" -H  "accept: text/plain" -H  "Content-Type: application/json-patch+json" -d "{\"pageIndex\":1,\"pageSize\":2,\"orderBy\":[{\"fieldName\":\"mainId\",\"orderByDir\":0}],\"mediaServerId\":\"string\",\"mainId\":\"string\",\"videoChannelIp\":\"string\"}"
+curl -X POST "http://192.168.2.27:5800/MediaServer/GetOnlineStreamInfoList" -H  "accept: text/plain" -H  "Content-Type: application/json-patch+json" -d "{\"pageIndex\":1,\"pageSize\":2,\"orderBy\":[{\"fieldName\":\"mainId\",\"orderByDir\":0}],\"mediaServerId\":\"string\",\"mainId\":\"string\",\"videoChannelIp\":\"string\",\"streamSourceType\":0}"
 
 ```
 
@@ -1114,6 +1115,7 @@ curl -X POST "http://192.168.2.27:5800/MediaServer/GetOnlineStreamInfoList" -H  
   "videoChannelMediaInfo": [//返回的是列表
     {
       "mediaServerStreamInfo": {//流信息结构
+        "streamSourceType": 0,//直播流
         "mediaServerId": "cjyo4hOBXQWARzm2",//流媒体服务器id
         "mediaServerIp": "192.168.2.27",//流媒体服务器ip地址
         "streamIp": "192.168.2.75",//流的ip地址
