@@ -6,7 +6,7 @@
 
 |序号| 接口名称 | 说明 |
 | --- | --- | --- |
-|1| [DeleteRecordPlanByName](#getmediaserverlist--%E8%8E%B7%E5%8F%96mediaserver%E5%88%97%E8%A1%A8) |  删除录制计划（通过Name） |
+|1| [DeleteRecordPlanByName](#deleterecordplanbyname-%E5%88%A0%E9%99%A4%E5%BD%95%E5%88%B6%E8%AE%A1%E5%88%92%E9%80%9A%E8%BF%87name) |  删除录制计划（通过Name） |
 |2| [CreateRecordPlan](#getmediaserverlist--%E8%8E%B7%E5%8F%96mediaserver%E5%88%97%E8%A1%A8) |  创建一个录制计划 |
 |3| [SetRecordPlanByName](#getmediaserverlist--%E8%8E%B7%E5%8F%96mediaserver%E5%88%97%E8%A1%A8) |  修改一个录制计划(通过Name) |
 |4| [OnOrOffRecordPlanByName](#getmediaserverlist--%E8%8E%B7%E5%8F%96mediaserver%E5%88%97%E8%A1%A8) |  启用或者停用一个录制计划(通过Name) |
