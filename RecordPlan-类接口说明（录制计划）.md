@@ -7,10 +7,10 @@
 |序号| 接口名称 | 说明 |
 | --- | --- | --- |
 |1| [DeleteRecordPlanByName](#deleterecordplanbyname-%E5%88%A0%E9%99%A4%E5%BD%95%E5%88%B6%E8%AE%A1%E5%88%92%E9%80%9A%E8%BF%87name) |  删除录制计划（通过Name） |
-|2| [CreateRecordPlan](#getmediaserverlist--%E8%8E%B7%E5%8F%96mediaserver%E5%88%97%E8%A1%A8) |  创建一个录制计划 |
-|3| [SetRecordPlanByName](#getmediaserverlist--%E8%8E%B7%E5%8F%96mediaserver%E5%88%97%E8%A1%A8) |  修改一个录制计划(通过Name) |
-|4| [OnOrOffRecordPlanByName](#getmediaserverlist--%E8%8E%B7%E5%8F%96mediaserver%E5%88%97%E8%A1%A8) |  启用或者停用一个录制计划(通过Name) |
-|5| [GetRecordPlanList](#getmediaserverlist--%E8%8E%B7%E5%8F%96mediaserver%E5%88%97%E8%A1%A8) |  获取录制计划列表 |
+|2| [CreateRecordPlan](#createrecordplan-%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%BD%95%E5%88%B6%E8%AE%A1%E5%88%92) |  创建一个录制计划 |
+|3| [SetRecordPlanByName](#setrecordplanbyname-%E4%BF%AE%E6%94%B9%E4%B8%80%E4%B8%AA%E5%BD%95%E5%88%B6%E8%AE%A1%E5%88%92%E9%80%9A%E8%BF%87name) |  修改一个录制计划(通过Name) |
+|4| [OnOrOffRecordPlanByName](#onoroffrecordplanbyname-%E5%90%AF%E7%94%A8%E6%88%96%E5%81%9C%E7%94%A8%E4%B8%80%E4%B8%AA%E5%BD%95%E5%88%B6%E8%AE%A1%E5%88%92%E9%80%9A%E8%BF%87name) |  启用或者停用一个录制计划(通过Name) |
+|5| [GetRecordPlanList](#getrecordplanlist-%E8%8E%B7%E5%8F%96%E5%BD%95%E5%88%B6%E8%AE%A1%E5%88%92%E5%88%97%E8%A1%A8) |  获取录制计划列表 |
 
 
 
@@ -39,7 +39,7 @@ true/false
 - 是否鉴权:是
 - 输入参数:
 
-```
+```json
 {
   "enable": true, //是否启用
   "name": "string",//录制计划名称
@@ -134,7 +134,7 @@ curl -X GET "http://192.168.2.27:5800/RecordPlan/GetRecordPlanList" -H  "accept:
 ```
 - 返回参数:
 
-```
+```json
 [//这是一个列表
   {
     "name": "test",//录制计划名称
