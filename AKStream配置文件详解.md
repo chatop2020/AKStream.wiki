@@ -100,7 +100,8 @@
   "AccessKey": "O7O4S089-PGDW6HTM-T4CV6K74-V6RIP1I6-9300G54F-Z03TI40Q",
   "RtpPortCdTime": 3600,
   "HttpClientTimeoutSec": 5,
-  "DisableShell": true
+  "DisableShell": true,
+  "ZLMediakitSSLFilePath": "./sslfiles/"
 }
 
 ```
@@ -122,6 +123,7 @@
 - "RtpPortCdTime" 被使用过的端口被释放后多少时间后才可以再次使用，端口冷却时间
 - "HttpClientTimeoutSec" 调用http webapi时的超时时间（秒）
 - "DisableShell" 是否关闭ZLMediaKit的远程Shell功能，true为关闭，false为打开（打开时默认shell端口为9000）
+- "ZLMediakitSSLFilePath" ZLMediaKit启用SSL时需要的证书文件 ，（zlm wiki说:ssl证书文件或文件夹,支持p12/pem类型)
 
 ## Log4net配置文件
 ### logconfig.xml
