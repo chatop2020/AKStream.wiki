@@ -8,6 +8,8 @@
 - LibSystemInfo
 - LibZLMediaKitMediaServer
 - SIPSorcery
+- LibGB28181SipClient
+
 ## AKStreamWeb
 - AKStreamWeb是AKStream的总控制中心，是全局的流媒体管理API服务，包含了所有流媒体功能的控制，如摄像头注册，录制计划，rtp推流,ptz控制等。
 - AKStreamWeb在一个集群中只运行一份，负责收集来源于AKStreamKeeper的流媒体服务信息，并进行流媒体服务的管理
@@ -45,6 +47,9 @@
 - 集成提供AKStreamKeeper所有WebApi调用功能
 ## SIPSorcery
 - Sip信令协议栈
+## LibGB28181SipClient
+- 集成提供了GB28181客户端的相关功能
+- 在AKStreamWeb的配置文件中将EnableGB28181SipClient配置打开，该库会被按json配置文件约束下实例化，全自动提供向GB28181服务端提供相关客户端功能。
 ## 第三方库的引用
 - FreeSql,数据库连接、操作所用的库，几乎支持所有关系型数据库
 - Newtonsoft.Json,AKStream所有Json序列化与反序列化工作由此库完成
