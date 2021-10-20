@@ -49,7 +49,7 @@
 - Sip信令协议栈
 ## LibGB28181SipClient
 - 集成提供了GB28181客户端的相关功能
-- 在AKStreamWeb的配置文件中将EnableGB28181SipClient配置打开，该库会被按json配置文件约束下实例化，全自动提供向GB28181服务端提供相关客户端功能。
+- 在AKStreamWeb的配置文件中将EnableGB28181SipClient配置打开，该库会被按json配置文件约束下实例化，全自动向GB28181服务端提供相关客户端功能。
 ## 第三方库的引用
 - FreeSql,数据库连接、操作所用的库，几乎支持所有关系型数据库
 - Newtonsoft.Json,AKStream所有Json序列化与反序列化工作由此库完成
@@ -77,6 +77,13 @@
 - Sip网关收到设备列表后，完成摄像头推拉流必须的参数
 - 摄像头与Sip网关保持心跳响应
 - Sip网关在一定周期内发现摄像头心跳断连，自动跳出Sip设备列表中的摄像头
+## GB28181客户端
+- 与LibGB28181SipServer相反，这是一个全自动的向GB28181Server提供客户端功能的模块
+- 当LibGB28181SipClient被实例化后，它会根据配置文件描述向GB28181Server注册自己
+- GB28181Server在收到GB28181Client的注册消息后，经过一系列的请求<->回复事件后，完成对GB28181Client的注册
+- GB28181Client完成注册后，会自动与GB28181Server保持心跳同步
+- GB28181Server向GB28181Client请求的包括且不限于[设备目录获取]、[设备信息获取]、[设备状态获取]、[实时流请求]、[实时流断开]提供响应
+- GB28181Client的大多数功能都会全自动完成
 ## AKStream的录制计划（模板）
 - 与StreamNode不同的是，AKStream的录制计划以模板的形式提供
 - AKStream可以添加、删除、修改、查询无限数量的录制模板，这些模板可以被一个音视频通道(数据库VideoChannel表中的一条记录)绑定，绑定模板以后，该音视频通道就拥有了这个录制计划所指定的录制规则，AKStream会按照录制计划所指定的规则进行录制
