@@ -21,7 +21,8 @@
   "HttpClientTimeoutSec": 5,
   "WaitEventTimeOutMSec" : 10000,
   "WaitSipRequestTimeOutMSec" : 5000,
-  "DeletedRecordsExpiredDays" : 30
+  "DeletedRecordsExpiredDays" : 30,
+  "EnableGB28181Client" : true
 }
 ```
 
@@ -34,6 +35,7 @@
 - "WaitEventTimeOutMSec" 等待ZLMediakit等外部事件时的超时时间(毫秒)
 - "WaitSipRequestTimeOutMSec" Sip网关发送请求到回复的超时时间(毫秒)
 - "DeletedRecordsExpiredDays" 录制文件随着时间推移越来越多，为控制磁盘空间，录制文件会被按录制计划设置情况进行删除，录制文件删除后数据库中相对应的记录的Deleted和Undo字段会做相应设置，而数据库记录并未被真正删除，AKStream运行时间长以后，被真正删除的录像文件在数据库中的记录并没被删除，录制计划计算数据时并没有对此类数据进行统计，因此这类真正被删除的数据，在数据库中是垃圾数据，会随着时间推移越来越影响数据库性能，因此需要有个参数来控制什么时候删除掉这类已经被真正删除的记录数据，因此增加DeletedRecordsExpiredDays参数来控制，如果这个参数设置为小于1的话，则此动作不会被执行，这里要注意一点，此参数不应该设置过短，因为有些被软删除的记录在24小时内是有机会被恢复的，所以如果这个参数设置为1的话，那么可能影响软删除文件的恢复功能，因此推荐从5天以上进行设置。
+- "EnableGB28181Client" 是否启用GB28181客户端
 
 ### SipServerConfig.json
 
@@ -77,6 +79,41 @@
 - "KeepAliveLostNumber" 失去多少次心跳认为Sip设备不在线，Sip设备不在线的情况下该设备将被注销，移出管理列表
 - "IpV6Enable" 是否启用Ipv6,如果启用，则监听Sip服务端口时除绑定0.0.0.0以外，还会绑定ipv6的本地地址，如果Sip设备支持Ipv6则可以通过ipv6地址来访问sip网关（实验性质）
 - "NoAuthenticationRequireds" 鉴权认证例外列表，在列表中的设备即使"Authentication"为true,也不需要鉴权认证，这是为了防止某些设备没有鉴权功能或者鉴权算法不一致而无法实现对接
+
+### SipClientConfig.json
+```json
+{
+  "LocalIpAddress": "192.168.200.19",
+  "LocalPort": 5061,
+  "SipServerIpAddress": "192.168.200.19",
+  "SipServerPort": 5060,
+  "SipServerDeviceId": "33020000021180000001",
+  "Realm": "3302000002",
+  "SipUsername": "admin",
+  "SipPassword": "123#@!qwe",
+  "KeepAliveInterval": 10,
+  "KeepAliveLostNumber": 3,
+  "SipDeviceId": "33020000021190000002",
+  "UdpMtu": 1500,
+  "Expiry": 3600,
+  "EncodingType": "UTF8",
+  "AkstreamWebHttpUrl": "http://127.0.0.1:5800/SipClient"
+}
+```
+-  "LocalIpAddress" 客户端IP地址
+-  "LocalPort" 客户端端口（一般写5061）
+-  "SipServerIpAddress" gb28181服务器ip地址
+-  "SipServerPort" gb28181服务器端口（一般是5060）
+-  "SipServerDeviceId" gb28181服务器设备id
+-  "Realm" gb28181域(一般是SipServerDeviceId的前10位)
+-  "SipUsername" gb28181用户名
+-  "SipPassword" gb28181密码
+-  "KeepAliveInterval" 心跳间隔(秒)
+-  "KeepAliveLostNumber" 多少次心跳丢失认为离线
+-  "SipDeviceId" gb28181客户端的设备id
+-  "Expiry" gb28181注册有效期（秒）
+-  "EncodingType" gb28181客户端的字符集  UTF8,GB2312,GBK
+-  "AkstreamWebHttpUrl" 与AKStreamWeb通讯地址（固定写 "http://127.0.0.1:5800/SipClient"）
 
 ## AKStreamWeb的配置文件
 ### AKStreamKeeper.json
