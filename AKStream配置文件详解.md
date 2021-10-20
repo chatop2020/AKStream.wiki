@@ -100,20 +100,21 @@
   "AkstreamWebHttpUrl": "http://127.0.0.1:5800/SipClient"
 }
 ```
--  "LocalIpAddress" 客户端IP地址
--  "LocalPort" 客户端端口（一般写5061）
--  "SipServerIpAddress" gb28181服务器ip地址
--  "SipServerPort" gb28181服务器端口（一般是5060）
--  "SipServerDeviceId" gb28181服务器设备id
--  "Realm" gb28181域(一般是SipServerDeviceId的前10位)
--  "SipUsername" gb28181用户名
--  "SipPassword" gb28181密码
--  "KeepAliveInterval" 心跳间隔(秒)
--  "KeepAliveLostNumber" 多少次心跳丢失认为离线
--  "SipDeviceId" gb28181客户端的设备id
--  "Expiry" gb28181注册有效期（秒）
--  "EncodingType" gb28181客户端的字符集  UTF8,GB2312,GBK
--  "AkstreamWebHttpUrl" 与AKStreamWeb通讯地址（固定写 "http://127.0.0.1:5800/SipClient"）
+- 此配置文件描述的是GB28181客户端的相关行为参数
+- "LocalIpAddress" 客户端IP地址
+- "LocalPort" 客户端端口（一般写5061）
+- "SipServerIpAddress" gb28181服务器ip地址
+- "SipServerPort" gb28181服务器端口（一般是5060）
+- "SipServerDeviceId" gb28181服务器设备id
+- "Realm" gb28181域(一般是SipServerDeviceId的前10位)
+- "SipUsername" gb28181用户名
+- "SipPassword" gb28181密码
+- "KeepAliveInterval" 心跳间隔(秒)
+- "KeepAliveLostNumber" 多少次心跳丢失认为离线
+- "SipDeviceId" gb28181客户端的设备id
+- "Expiry" gb28181注册有效期（秒）
+- "EncodingType" gb28181客户端的字符集  UTF8,GB2312,GBK
+- "AkstreamWebHttpUrl" 与AKStreamWeb通讯地址（固定写 "http://127.0.0.1:5800/SipClient"）
 
 ## AKStreamWeb的配置文件
 ### AKStreamKeeper.json
