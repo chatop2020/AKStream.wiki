@@ -22,7 +22,8 @@
   "WaitEventTimeOutMSec" : 10000,
   "WaitSipRequestTimeOutMSec" : 5000,
   "DeletedRecordsExpiredDays" : 30,
-  "EnableGB28181Client" : true
+  "EnableGB28181Client" : true,
+  "EnableGB28181Server" : true
 }
 ```
 
@@ -36,6 +37,7 @@
 - "WaitSipRequestTimeOutMSec" Sip网关发送请求到回复的超时时间(毫秒)
 - "DeletedRecordsExpiredDays" 录制文件随着时间推移越来越多，为控制磁盘空间，录制文件会被按录制计划设置情况进行删除，录制文件删除后数据库中相对应的记录的Deleted和Undo字段会做相应设置，而数据库记录并未被真正删除，AKStream运行时间长以后，被真正删除的录像文件在数据库中的记录并没被删除，录制计划计算数据时并没有对此类数据进行统计，因此这类真正被删除的数据，在数据库中是垃圾数据，会随着时间推移越来越影响数据库性能，因此需要有个参数来控制什么时候删除掉这类已经被真正删除的记录数据，因此增加DeletedRecordsExpiredDays参数来控制，如果这个参数设置为小于1的话，则此动作不会被执行，这里要注意一点，此参数不应该设置过短，因为有些被软删除的记录在24小时内是有机会被恢复的，所以如果这个参数设置为1的话，那么可能影响软删除文件的恢复功能，因此推荐从5天以上进行设置。
 - "EnableGB28181Client" 是否启用GB28181客户端
+- "EnableGB28181Server" 是否启用GB28181服务端
 
 ### SipServerConfig.json
 
