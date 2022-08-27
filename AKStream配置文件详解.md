@@ -121,7 +121,7 @@
 - "EncodingType" gb28181客户端的字符集  UTF8,GB2312,GBK
 - "AkstreamWebHttpUrl" 与AKStreamWeb通讯地址（固定写 "http://127.0.0.1:5800/SipClient"）
 
-## AKStreamWeb的配置文件
+## AKStreamKeeper的配置文件
 ### AKStreamKeeper.json
 
 ```json
