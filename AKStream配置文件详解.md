@@ -151,7 +151,7 @@
 
 ```
 
-- "IpV4Address" ipv4地址
+- "IpV4Address" **ipv4地址，这个ip地址是AKStreamKeeper告知AKStreamWeb自己的ip地址也是在GB28181协议推流时告知摄像头流媒体服务器所在的主机IP地址，因此此IP非常重要，请一定设置正确，如果不正确，就导致AKStreamKeeper与AKStreamWeb无法正常通讯，也导致GB28181推流时客户端设备无法正确的将流推到AKStream上。**
 - "IpV6Address" ipv6地址
 - "WebApiPort" WebApi服务端口，默认6880
 - "MediaServerPath" ZLMediaServer的MediaServer可执行文件的绝对路径
