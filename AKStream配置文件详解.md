@@ -170,7 +170,7 @@
 - "HttpClientTimeoutSec" 调用http webapi时的超时时间（秒）
 - "DisableShell" 是否关闭ZLMediaKit的远程Shell功能，true为关闭，false为打开（打开时默认shell端口为9000）
 - "ZLMediakitSSLFilePath" ZLMediaKit启用SSL时需要的证书文件 ，（zlm wiki说:ssl证书文件或文件夹,支持p12/pem类型)
-- "Candidate" 流媒体服务器对外服务的IP地址（公网地址），用于Sip信令协商中的流媒体服务器ip地址
+- "Candidate" 流媒体服务器对外服务的IP地址（公网地址），用于Sip信令协商中的流媒体服务器ip地址，此配置用于区分IpV4Address地址，当此地址存在时，AKStream将不再使用IpV4Address为流媒体服务器ip地址，而将使用Candidate所指定的ip地址做为流媒体服务器地址，如果Candidate不存在，则依然采用IpV4Address作为流媒体服务器ip地址
 
 ## Log4net配置文件
 ### logconfig.xml
