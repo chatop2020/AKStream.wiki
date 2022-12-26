@@ -128,6 +128,7 @@
 {
   "IpV4Address": "192.168.2.94",
   "IpV6Address": "fe80::8:807:2143:28a1%5",
+  "Candidate":"192.168.2.94",
   "WebApiPort": 6880,
   "MediaServerPath": "/Users/chatop/Projects/Clion/ZLMediaKit/release/mac/Debug/MediaServer",
   "AkStreamWebRegisterUrl": "http://127.0.0.1:5800/MediaServer/WebHook/MediaServerKeepAlive",
@@ -169,6 +170,7 @@
 - "HttpClientTimeoutSec" 调用http webapi时的超时时间（秒）
 - "DisableShell" 是否关闭ZLMediaKit的远程Shell功能，true为关闭，false为打开（打开时默认shell端口为9000）
 - "ZLMediakitSSLFilePath" ZLMediaKit启用SSL时需要的证书文件 ，（zlm wiki说:ssl证书文件或文件夹,支持p12/pem类型)
+- "Candidate" 流媒体服务器对外服务的IP地址（公网地址），用于Sip信令协商中的流媒体服务器ip地址
 
 ## Log4net配置文件
 ### logconfig.xml
