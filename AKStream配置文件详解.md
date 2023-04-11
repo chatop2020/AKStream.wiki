@@ -59,6 +59,7 @@
   "KeepAliveLostNumber": 3,
   "IpV6Enable": true,
   "EncodingType": "UTF8",
+  "IsPassive": true,
   "NoAuthenticationRequireds": [
     {
       "IpV4Address": "192.168.2.92",
@@ -85,6 +86,7 @@
 - "IpV6Enable" 是否启用Ipv6,如果启用，则监听Sip服务端口时除绑定0.0.0.0以外，还会绑定ipv6的本地地址，如果Sip设备支持Ipv6则可以通过ipv6地址来访问sip网关（实验性质）
 - "NoAuthenticationRequireds" 鉴权认证例外列表，在列表中的设备即使"Authentication"为true,也不需要鉴权认证，这是为了防止某些设备没有鉴权功能或者鉴权算法不一致而无法实现对接
 - "EncodingType" 用于指定Sip服务的Sip消息头与Sip消息体的字符集，可指定为"UTF8","GB2312","GBK"三种类型
+- "IsPassive" 用于指定请求流时是否使用被动模式，active：主动模式，由摄像头告知服务器监听哪个端口，passive：被动模式，服务器告知摄像头连接端口，一般使用被动模式，设置为true即可
 
 ### SipClientConfig.json
 ```json
