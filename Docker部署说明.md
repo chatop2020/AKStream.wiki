@@ -3,6 +3,9 @@
 以下文章来源于畅聊了个科技 ，作者畅聊了个科技，原文传送门：[【I】](https://mp.weixin.qq.com/s?__biz=MzAwNTMxMzg1MA==&mid=2654096488&idx=1&sn=f0e8f5cd059f3fa6fd3ee0df8dd074b4&chksm=80d8683db7afe12b1b2ee20ac11d7351a560c568e5021c7db25be3dc705026903a26ebb209d6&mpshare=1&scene=23&srcid=0424iq1Jgr5Hz2H0hAOzjfNx&sharer_sharetime=1682297725884&sharer_shareid=910f2889e2e6c1007e71a28c9459dcfb#rd)
 
 
+具体部署说明可以点这里 [部署说明](https://mp.weixin.qq.com/s?__biz=MzUyODI4MDkzMQ==&mid=2247484108&idx=2&sn=3d5a2813a581b5472973855d833ec235&chksm=fa73fec0cd0477d68dd71e3f4bed64d696dbef9d7d1304635ebd6c5ef3adec464df9177f1245&mpshare=1&scene=23&srcid=0425XgTBQ4ixA5UbXedkFRU0&sharer_sharetime=1682438138329&sharer_shareid=910f2889e2e6c1007e71a28c9459dcfb#rd)
+
+
 因为是一个.NET Core C# 的流媒体项目，且在音视频安防领域用c#做的程序员又很少。所以这个项目我一定要支持，加入AK社区群后，很多不会做技术或者说小白（不擅长c#）编程的程序员，在编译或者运行的时候，常常因为第一步运行都纠结苦恼。
 
 鉴于这样一种背景，我自动畅为爱发电，决定在今天（周六）写个构建镜像的脚本，只需要执行简单的命令就可以构建镜像并且运行起来。这样就降低了使用者的门槛。
