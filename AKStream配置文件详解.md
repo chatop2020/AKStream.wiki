@@ -149,6 +149,7 @@
   "RtpPortCdTime": 3600,
   "HttpClientTimeoutSec": 5,
   "DisableShell": true,
+  "CheckLinuxDiskMount": false,
   "ZLMediakitSSLFilePath": "./sslfiles/"
 }
 
@@ -173,6 +174,7 @@
 - "DisableShell" 是否关闭ZLMediaKit的远程Shell功能，true为关闭，false为打开（打开时默认shell端口为9000）
 - "ZLMediakitSSLFilePath" ZLMediaKit启用SSL时需要的证书文件 ，（zlm wiki说:ssl证书文件或文件夹,支持p12/pem类型)
 - "Candidate" 流媒体服务器对外服务的IP地址（公网地址），用于Sip信令协商中的流媒体服务器ip地址，此配置用于区分IpV4Address地址，当此地址存在时，AKStream将不再使用IpV4Address为流媒体服务器ip地址，而将使用Candidate所指定的ip地址做为流媒体服务器地址，如果Candidate不存在，则依然采用IpV4Address作为流媒体服务器ip地址
+- "CheckLinuxDiskMount" 指定在Linux环境下是否检测视频存储盘状态，一旦开启，将检测磁盘的挂载情况，每当要需要删除音视频文件时会先检测一次音视频文件所在磁盘是否已挂载，是否已就绪（可写），如果磁盘状态未就绪则不再执行视频文件删除操作，注意只会检测/dev/sd* 这类挂载磁盘，如果你的磁盘挂载并非sd*这种类型，将导致异常，这个配置主要是配合我公司业务，此需求不具有普遍性，请理性开启。此外此配置只支持Linux操作系统。
 
 ## Log4net配置文件
 ### logconfig.xml
