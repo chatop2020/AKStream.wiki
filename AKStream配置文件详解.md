@@ -24,7 +24,8 @@
   "DeletedRecordsExpiredDays" : 30,
   "EnableGB28181Client" : true,
   "EnableGB28181Server" : true,
-  "ZlmFlvPrefix" : "live"
+  "ZlmFlvPrefix" : "live",
+  "ListenIp" : "127.0.0.1"
 }
 ```
 
@@ -40,6 +41,7 @@
 - "EnableGB28181Client" 是否启用GB28181客户端
 - "EnableGB28181Server" 是否启用GB28181服务端
 - "ZlmFlvPrefix" 配合ZLM更新增加的配置项，ZLM新版本针对flv播放地址增加了live前缀，原先http://ip:port/rtp/abc.flv 新版本中变成了http://ip:port/tp/abc.live.flv，为保证新老版本的兼容性在此配置文件中增加ZlmFlvPrefix配置项，此配置项默认填写"live"即可，如果老版本Zlm请留空字符串("")
+- "ListenIp" 为加强安全性，增加监听ip地址配置选项，如果要全局监听，此处写0.0.0.0或留空，否则仅监听配置的ip地址
 
 ### SipServerConfig.json
 
@@ -60,6 +62,7 @@
   "IpV6Enable": true,
   "EncodingType": "UTF8",
   "IsPassive": true,
+  "ListenIp" : "127.0.0.1",
   "NoAuthenticationRequireds": [
     {
       "IpV4Address": "192.168.2.92",
@@ -87,6 +90,7 @@
 - "NoAuthenticationRequireds" 鉴权认证例外列表，在列表中的设备即使"Authentication"为true,也不需要鉴权认证，这是为了防止某些设备没有鉴权功能或者鉴权算法不一致而无法实现对接
 - "EncodingType" 用于指定Sip服务的Sip消息头与Sip消息体的字符集，可指定为"UTF8","GB2312","GBK"三种类型
 - "IsPassive" 用于指定请求流时是否使用被动模式，active：主动模式，由摄像头告知服务器监听哪个端口，passive：被动模式，服务器告知摄像头连接端口，一般使用被动模式，设置为true即可
+- "ListenIp" 为加强安全性，增加监听ip地址配置选项，如果要全局监听，此处写0.0.0.0或留空，否则仅监听配置的ip地址
 
 ### SipClientConfig.json
 ```json
@@ -150,7 +154,8 @@
   "HttpClientTimeoutSec": 5,
   "DisableShell": true,
   "CheckLinuxDiskMount": false,
-  "ZLMediakitSSLFilePath": "./sslfiles/"
+  "ZLMediakitSSLFilePath": "./sslfiles/",
+  "ListenIp" : "127.0.0.1"
 }
 
 ```
@@ -175,6 +180,7 @@
 - "ZLMediakitSSLFilePath" ZLMediaKit启用SSL时需要的证书文件 ，（zlm wiki说:ssl证书文件或文件夹,支持p12/pem类型)
 - "Candidate" 流媒体服务器对外服务的IP地址（公网地址），用于Sip信令协商中的流媒体服务器ip地址，此配置用于区分IpV4Address地址，当此地址存在时，AKStream将不再使用IpV4Address为流媒体服务器ip地址，而将使用Candidate所指定的ip地址做为流媒体服务器地址，如果Candidate不存在，则依然采用IpV4Address作为流媒体服务器ip地址
 - "CheckLinuxDiskMount" 指定在Linux环境下是否检测视频存储盘状态，一旦开启，将检测磁盘的挂载情况，每当要需要删除音视频文件时会先检测一次音视频文件所在磁盘是否已挂载，是否已就绪（可写），如果磁盘状态未就绪则不再执行视频文件删除操作，注意只会检测/dev/sd* 这类挂载磁盘，如果你的磁盘挂载并非sd*这种类型，将导致异常，这个配置主要是配合我公司业务，此需求不具有普遍性，请理性开启。此外此配置只支持Linux操作系统。
+- "ListenIp" 为加强安全性，增加监听ip地址配置选项，如果要全局监听，此处写0.0.0.0或留空，否则仅监听配置的ip地址
 
 ## Log4net配置文件
 ### logconfig.xml
