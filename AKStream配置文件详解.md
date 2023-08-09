@@ -5,7 +5,7 @@
 - AKStream的两大组件AKStreamWeb、AKStreamKeeper都有自己的配置文件，根据内容不同也分面了多个配置文件
 - AKStream配置文件会在首次启动时自动生成配置文件模板，需要根据自己的实际情况对配置文件进行修改
 - AKStream配置文件存放在AKStream程序的同级目录下的Config文件夹中
-- 为了防止配置文件被覆盖，你可以将配置文件复制一份保存成  xxxx.json.local ,程序启动时会自动查找.local的配置文件，如果存在，则优先使用.local结尾的配置文件，如果不存在则依然使用老的配置文件
+- 为了防止配置文件被无意覆盖而造成的原配置信息丢失问题，你可以将配置文件复制一份保存成  xxxx.json.local ,程序启动时会自动查找.local的配置文件，如果存在，则优先使用.local结尾的配置文件，如果不存在则依然使用老的配置文件
 - 如 AKStreamWeb.json这个配置文件，AKStreamWeb启动时，系统会加载AKStreamWeb.json，但加载之前系统将查找AKStreamWeb.json所在目录中是否存在AKStreamWeb.json.local文件，如果此文件存在，系统将优先使用AKStreamWeb.json.local做为配置文件并启动程序，如果你不想这么做，只需要将AKStreamWeb.json.local文件删除即可
 - 值得注意的是，优先使用.local配置文件仅针对于以下几个配置项   AKStreamWeb.json AKStreamKeeper.json SipServerConfig.json SipClientConfig.json ，其他配置文件不会应用此方式。
 
