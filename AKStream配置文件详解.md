@@ -12,7 +12,7 @@
 --------
 ## AKStreamWeb的配置文件
 
-### AKStreamWeb.json
+### AKStreamWeb.json  /   AKStreamWeb.json.local(备用项)
 
 ```json
 {
@@ -46,7 +46,7 @@
 - "ZlmFlvPrefix" 配合ZLM更新增加的配置项，ZLM新版本针对flv播放地址增加了live前缀，原先http://ip:port/rtp/abc.flv 新版本中变成了http://ip:port/tp/abc.live.flv，为保证新老版本的兼容性在此配置文件中增加ZlmFlvPrefix配置项，此配置项默认填写"live"即可，如果老版本Zlm请留空字符串("")
 - "ListenIp" 为加强安全性，增加监听ip地址配置选项，如果要全局监听，此处写0.0.0.0或留空，否则仅监听配置的ip地址
 
-### SipServerConfig.json
+### SipServerConfig.json /   SipServerConfig.json.local(备用项)
 
 ```json
 {
@@ -95,7 +95,7 @@
 - "IsPassive" 用于指定请求流时是否使用被动模式，active：主动模式，由摄像头告知服务器监听哪个端口，passive：被动模式，服务器告知摄像头连接端口，一般使用被动模式，设置为true即可
 - "ListenIp" 为加强安全性，增加监听ip地址配置选项，如果要全局监听，此处写0.0.0.0或留空，否则仅监听配置的ip地址,此配置在Sip网关处仅对ipv4有效
 
-### SipClientConfig.json
+### SipClientConfig.json /   SipClientConfig.json.local(备用项)
 ```json
 {
   "LocalIpAddress": "192.168.200.19",
@@ -131,7 +131,7 @@
 - "AkstreamWebHttpUrl" 与AKStreamWeb通讯地址（固定写 "http://127.0.0.1:5800/SipClient"）
 
 ## AKStreamKeeper的配置文件
-### AKStreamKeeper.json
+### AKStreamKeeper.json /   AKStreamKeeper.json.local(备用项)
 
 ```json
 {
