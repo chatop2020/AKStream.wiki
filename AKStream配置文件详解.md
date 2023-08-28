@@ -193,7 +193,7 @@
 |2| MediaServerId | String |否| 流媒体服务器ID|
 |3| ProjectName | String |否| 指定项目名称,MD5摘要的盐|
 |4| Username | String |否| 用户名|
-|5| Password | String |否| 密码,使用MD5生成摘要，MD5(Username:ProjectName:Password)|
+|5| Password | String |否| 密码,使用MD5生成摘要|
 
 
 ## Log4net配置文件
