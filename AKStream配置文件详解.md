@@ -187,9 +187,13 @@
 - "ListenIp" 为加强安全性，增加监听ip地址配置选项，如果要全局监听，此处写0.0.0.0或留空，否则仅监听配置的ip地址
 - "EnableRtspAuth" 是否开启rtsp鉴权，当此配置为true时，AKStream将开启rtsp鉴权，第三方在使用类似rtsp://username:passwd@ip:port/uri/streamid的方式拉取AKStream rtsp流时，需要进行用户鉴权；因为增加这个鉴权功能，数据库中增加了一张名为UserAuth的表，表中字段如下：
 
-|序号| 字段| 是否可空 |说明|
+|序号| 字段| 类型 |是否可空 |说明|
 | --- | --- | --- | --- |
-|1| Id | 否| 自增ID|
+|1| Id | Long |否| 自增ID|
+|2| MediaServerId | String |否| 流媒体服务器ID|
+|3| ProjectName | String |否| 指定项目名称,MD5摘要的盐|
+|4| Username | String |否| 用户名|
+|5| Password | String |否| 密码,使用MD5生成摘要，MD5(Username:ProjectName:Password)|
 
 
 ## Log4net配置文件
