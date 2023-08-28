@@ -158,7 +158,8 @@
   "DisableShell": true,
   "CheckLinuxDiskMount": false,
   "ZLMediakitSSLFilePath": "./sslfiles/",
-  "ListenIp" : "127.0.0.1"
+  "ListenIp" : "127.0.0.1",
+  "EnableRtspAuth" : true
 }
 
 ```
@@ -184,6 +185,8 @@
 - "Candidate" 流媒体服务器对外服务的IP地址（公网地址），用于Sip信令协商中的流媒体服务器ip地址，此配置用于区分IpV4Address地址，当此地址存在时，AKStream将不再使用IpV4Address为流媒体服务器ip地址，而将使用Candidate所指定的ip地址做为流媒体服务器地址，如果Candidate不存在，则依然采用IpV4Address作为流媒体服务器ip地址
 - "CheckLinuxDiskMount" 指定在Linux环境下是否检测视频存储盘状态，一旦开启，将检测磁盘的挂载情况，每当要需要删除音视频文件时会先检测一次音视频文件所在磁盘是否已挂载，是否已就绪（可写），如果磁盘状态未就绪则不再执行视频文件删除操作，注意只会检测/dev/sd* 这类挂载磁盘，如果你的磁盘挂载并非sd*这种类型，将导致异常，这个配置主要是配合我公司业务，此需求不具有普遍性，请理性开启。此外此配置只支持Linux操作系统。
 - "ListenIp" 为加强安全性，增加监听ip地址配置选项，如果要全局监听，此处写0.0.0.0或留空，否则仅监听配置的ip地址
+- "EnableRtspAuth" 是否开启rtsp鉴权，当此配置为true时，AKStream将开启rtsp鉴权，第三方在使用类似rtsp://username:passwd@ip:port/uri/streamid的方式拉取AKStream rtsp流时，需要进行用户鉴权；因为增加这个鉴权功能，数据库中增加了一张名为UserAuth的表，表中字段如下：
+- 
 
 ## Log4net配置文件
 ### logconfig.xml
