@@ -188,7 +188,7 @@
 - "EnableRtspAuth" 是否开启rtsp鉴权，当此配置为true时，AKStream将开启rtsp鉴权，第三方在使用类似rtsp://username:passwd@ip:port/uri/streamid的方式拉取AKStream rtsp流时，需要进行用户鉴权；因为增加这个鉴权功能，数据库中增加了一张名为UserAuth的表，表中字段如下：
 
 |序号| 字段| 类型 |是否可空 |说明|
-| --- | --- | --- | --- |
+| --- | --- | --- | --- |--- |
 |1| Id | Long |否| 自增ID|
 |2| MediaServerId | String |否| 流媒体服务器ID|
 |3| ProjectName | String |否| 指定项目名称,MD5摘要的盐|
