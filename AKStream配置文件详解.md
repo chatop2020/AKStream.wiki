@@ -195,7 +195,7 @@
 |4| Password | String |否| 密码,使用MD5生成摘要|
 
 - 关于数据表中Password字段：这个字段是MD5生成的摘要，生成规则是MD5(Username:default:Password)
-- 当第三方有Rtsp拉流请求时，AKStream会根据第三方的rtsp url获取到rtsp的用户名，通过用户名和MediaServerId查询UserAuth表中的相关记录，查询到相关内容后将ProjectName做为realm内容传给ZLMediaKit，ZLMediaKit会发送On_Rtsp_Auth事件给到AKStream,AKStream根据ZLMediaKit给到的Username,返回Password字段内容（MD5加盐,默认盐为default，有需要修改的话直接修改源码中的default字符串），ZLMediaKit在收到AKStream的Password后，对第三方Rtsp请求进行鉴权，如果鉴权失败，则返回401错误。
+- 当第三方有Rtsp拉流请求时，AKStream会默认以default做为realm内容传给ZLMediaKit，ZLMediaKit会发送On_Rtsp_Auth事件给到AKStream,AKStream根据ZLMediaKit给到的Username,返回Password字段内容（MD5加盐,默认盐为default，有需要修改的话直接修改源码中的default字符串），ZLMediaKit在收到AKStream的Password后，对第三方Rtsp请求进行鉴权，如果鉴权失败，则返回401错误。
 - AKStreamKeeper首次运行时，会在UserAuth表中增加一条默认记录，内容为
 [id],[MediaServerId],[default],[defaultuser],[MD5("defaultuser:default:defautlpasswd")]，用于初始化数据库
 - 初始化完成后，默认可以使用rtsp://defaultuser:defaultpasswd@ip:port/uri/streamid 来访问rtsp流
