@@ -28,7 +28,8 @@
   "EnableGB28181Client" : true,
   "EnableGB28181Server" : true,
   "ZlmFlvPrefix" : "live",
-  "ListenIp" : "127.0.0.1"
+  "ListenIp" : "127.0.0.1",
+  "LocalizationKingBaseDb":false
 }
 ```
 
@@ -45,6 +46,7 @@
 - "EnableGB28181Server" 是否启用GB28181服务端
 - "ZlmFlvPrefix" 配合ZLM更新增加的配置项，ZLM新版本针对flv播放地址增加了live前缀，原先http://ip:port/rtp/abc.flv 新版本中变成了http://ip:port/tp/abc.live.flv，为保证新老版本的兼容性在此配置文件中增加ZlmFlvPrefix配置项，此配置项默认填写"live"即可，如果老版本Zlm请留空字符串("")
 - "ListenIp" 为加强安全性，增加监听ip地址配置选项，如果要全局监听，此处写0.0.0.0或留空，否则仅监听配置的ip地址
+- "LocalizationKingBaseDb" 为国产化人大金仓适配添加的配置，由于人大金仓是Postgresql的马甲，所以在Dbtype上还是得写postgresql类型，但这玩样和真正的postgresql又有点区别，和postgresql的order by 子句语法不一样，再则因为使用kingbaseES的数据库提供器又无法驱动，所以只能增加一个参数，来适配这个问题，当此参数为true时，将在sql查询的order by 子句中的字段名上取消引号转译符“\”。
 
 ### SipServerConfig.json /   SipServerConfig.json.local(备用项)
 
