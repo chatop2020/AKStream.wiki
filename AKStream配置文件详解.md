@@ -29,7 +29,10 @@
   "EnableGB28181Server" : true,
   "ZlmFlvPrefix" : "live",
   "ListenIp" : "127.0.0.1",
-  "LocalizationKingBaseDb":false
+  "LocalizationKingBaseDb":false,
+  "ForwardUnmanagedRtmpRtspRtcStream": false,
+  "ForwardUrlIn": "http://",
+  "ForwardUrlOut": "http://"
 }
 ```
 
@@ -47,6 +50,74 @@
 - "ZlmFlvPrefix" 配合ZLM更新增加的配置项，ZLM新版本针对flv播放地址增加了live前缀，原先http://ip:port/rtp/abc.flv 新版本中变成了http://ip:port/tp/abc.live.flv，为保证新老版本的兼容性在此配置文件中增加ZlmFlvPrefix配置项，此配置项默认填写"live"即可，如果老版本Zlm请留空字符串("")
 - "ListenIp" 为加强安全性，增加监听ip地址配置选项，如果要全局监听，此处写0.0.0.0或留空，否则仅监听配置的ip地址
 - "LocalizationKingBaseDb" 为国产化人大金仓适配添加的配置，由于人大金仓是Postgresql的马甲，所以在Dbtype上还是得写postgresql类型，但这玩样和真正的postgresql又有点区别，和postgresql的order by 子句语法不一样，再则因为使用kingbaseES的数据库提供器又无法驱动，所以只能增加一个参数，来适配这个问题，当此参数为true时，将在sql查询的order by 子句中的字段名上取消引号转译符“\”。
+- "ForwardUnmanagedRtmpRtspRtcStream" 对流未纳入到AKStream管理，但又有需求的，可以通过配置这个参数来实现非管理流的消息转发功能，true为转发，false为不转发（比如obs直播流，不能按照videochannel的形式进行管理，可以通过这种方式由第三方程序继续处理相关业务）
+- "ForwardUrlIn" 当ForwardUnmanagedRtmpRtspRtcStream为true 时，一旦有流接入并且此流非AKStream管理的流，会向ForwardUrlIn这个http地址发送流接入信息
+- "ForwardUrlOut" 当ForwardUnmanagedRtmpRtspRtcStream为true 时，一旦有流注销并且此流非AKStream管理的流，会向ForwardUrlOut这个http地址发送流接入信息
+
+流接入时的消息结构如下（ForwardUrlIn）：
+
+```json
+{
+    "regist" : true,
+    "aliveSecond": 0, #存活时间，单位秒
+    "app": "live", # 应用名
+    "bytesSpeed": 0, #数据产生速度，单位byte/s
+    "createStamp": 1617956908,  #GMT unix系统时间戳，单位秒
+    "mediaServerId": "your_server_id", # 服务器id
+    "originSock": {
+        "identifier": "000001C257D35E40",
+        "local_ip": "172.26.20.112", # 本机ip
+        "local_port": 50166, # 本机端口
+        "peer_ip": "172.26.20.112", # 对端ip
+        "peer_port": 50155 # 对端port
+    },
+    "originType": 8,  # 产生源类型，包括 unknown = 0,rtmp_push=1,rtsp_push=2,rtp_push=3,pull=4,ffmpeg_pull=5,mp4_vod=6,device_chn=7,rtc_push=8
+    "originTypeStr": "rtc_push",
+    "originUrl": "", #产生源的url
+    "readerCount": 0, # 本协议观看人数
+    "schema": "rtsp", # 协议
+    "stream": "test",  # 流id
+    "totalReaderCount": 0, # 观看总人数，包括hls/rtsp/rtmp/http-flv/ws-flv/rtc
+    "tracks": [{
+       "channels" : 1, # 音频通道数
+       "codec_id" : 2, # H264 = 0, H265 = 1, AAC = 2, G711A = 3, G711U = 4
+       "codec_id_name" : "CodecAAC", # 编码类型名称 
+       "codec_type" : 1, # Video = 0, Audio = 1
+       "ready" : true, # 轨道是否准备就绪
+       "sample_bit" : 16, # 音频采样位数
+       "sample_rate" : 8000 # 音频采样率
+    },
+    {
+       "codec_id" : 0, # H264 = 0, H265 = 1, AAC = 2, G711A = 3, G711U = 4
+       "codec_id_name" : "CodecH264", # 编码类型名称  
+       "codec_type" : 0, # Video = 0, Audio = 1
+       "fps" : 59,  # 视频fps
+       "height" : 720, # 视频高
+       "ready" : true,  # 轨道是否准备就绪
+       "width" : 1280 # 视频宽
+    }],
+    "vhost": "__defaultVhost__"
+}
+```
+
+流注销时的消息结构如下（ForwardUrlOut）：
+
+```json
+{
+   "mediaServerId" : "your_server_id",
+   "app" : "live",
+   "duration" : 6,
+   "params" : "token=1677193e-1244-49f2-8868-13b3fcc31b17",
+   "player" : false,
+   "schema" : "rtmp",
+   "stream" : "obs",
+   "totalBytes" : 1508161,
+   "vhost" : "__defaultVhost__",
+   "ip" : "192.168.0.21",
+   "port" : 55345,
+   "id" : "140259799100960"
+}
+```
 
 ### SipServerConfig.json /   SipServerConfig.json.local(备用项)
 
