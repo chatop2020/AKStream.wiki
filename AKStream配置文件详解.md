@@ -52,7 +52,7 @@
 - "LocalizationKingBaseDb" 为国产化人大金仓适配添加的配置，由于人大金仓是Postgresql的马甲，所以在Dbtype上还是得写postgresql类型，但这玩样和真正的postgresql又有点区别，和postgresql的order by 子句语法不一样，再则因为使用kingbaseES的数据库提供器又无法驱动，所以只能增加一个参数，来适配这个问题，当此参数为true时，将在sql查询的order by 子句中的字段名上取消引号转译符“\”。
 - "ForwardUnmanagedRtmpRtspRtcStream" 对流未纳入到AKStream管理，但又有需求的，可以通过配置这个参数来实现非管理流的消息转发功能，true为转发，false为不转发（比如obs直播流，不能按照videochannel的形式进行管理，可以通过这种方式由第三方程序继续处理相关业务）,注意：只有Rtmp,Rtsp,Rtc流主动接入并且未被AKStream管理时才会触发转发操作。
 - "ForwardUrlIn" 当ForwardUnmanagedRtmpRtspRtcStream为true 时，一旦有流接入并且此流非AKStream管理的流，会向ForwardUrlIn这个http地址发送流接入信息
-- "ForwardUrlOut" 当ForwardUnmanagedRtmpRtspRtcStream为true 时，一旦有流注销并且此流非AKStream管理的流，会向ForwardUrlOut这个http地址发送流接入信息
+- "ForwardUrlOut" 当ForwardUnmanagedRtmpRtspRtcStream为true 时，一旦有流注销并且此流非AKStream管理的流，会向ForwardUrlOut这个http地址发送流注销信息
 
 流接入时的消息结构如下（ForwardUrlIn）：
 
